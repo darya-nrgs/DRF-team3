@@ -2,7 +2,7 @@
 # Created by https://www.toptal.com/developers/gitignore/api/python,django,virtualenv
 # Edit at https://www.toptal.com/developers/gitignore?templates=python,django,virtualenv
 
-###mi ignores###
+###my ignores###
 media
 .venv
 venv
@@ -18,6 +18,8 @@ local_settings.py
 db.sqlite3
 db.sqlite3-journal
 media
+# Django #
+
 
 # If your build process includes running collectstatic, then you probably don't need or want to include staticfiles/
 # in your Git repository. Update and uncomment the following line accordingly.
