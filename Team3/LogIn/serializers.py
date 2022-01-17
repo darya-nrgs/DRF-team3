@@ -5,10 +5,6 @@ from LogIn.models import Sign_Up_Model
 
 
 class SignupSerializer(serializers.ModelSerializer):
-    #  class Meta:
-    #      model = Sign_Up_Model
-    #      fields = '__all__'
-# class CreateUserSerializer(serializers.ModelSerializer):
     class Meta:
         model = Sign_Up_Model
         fields = '__all__'
