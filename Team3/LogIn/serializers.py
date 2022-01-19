@@ -1,5 +1,6 @@
 from rest_framework import serializers
 from LogIn.models import Sign_Up_Model
+from django.contrib.auth.models import User
 
 # from django.contrib.auth import get_user_model
 
@@ -10,11 +11,19 @@ class SignupSerializer(serializers.ModelSerializer):
         fields = '__all__'
         extra_kwargs = {'password': {'write_only': True}}
 
+    # def create(self, validated_data):
+    #     user = Sign_Up_Model(
+    #         email=validated_data['email'],
+    #         username=validated_data['username']
+    #     )
+    #     user.set_password(validated_data['password'])
+    #     user.save()
+    #     return user
+
+
     def create(self, validated_data):
-        user = Sign_Up_Model(
-            email=validated_data['email'],
-            username=validated_data['username']
-        )
-        user.set_password(validated_data['password'])
+        password = validated_data.pop('password')
+        user = Sign_Up_Model(**validated_data)
+        user.set_password(password)
         user.save()
         return user
