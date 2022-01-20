@@ -5,6 +5,7 @@
 ###my ignores###
 media
 .venv
+venv_team3
 venv
 .env
 env
