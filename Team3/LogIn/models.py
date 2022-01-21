@@ -12,5 +12,3 @@ class Sign_Up_Model(models.Model):
 
     def __str__(self):
         return self.user
-    def set_password(self,passw):
-        self.password = passw

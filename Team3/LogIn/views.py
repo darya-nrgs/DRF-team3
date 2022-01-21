@@ -1,25 +1,21 @@
 from LogIn.models import Sign_Up_Model
 from LogIn.serializers import SignupSerializer
-# from rest_framework.viewsets import ModelViewSet
+from rest_framework import viewsets
 from rest_framework.generics import CreateAPIView, ListCreateAPIView
 from django.contrib.auth.models import User
 
 # Create your views here.
-# class Signupviewset(ModelViewSet):
+class SignupViewSet(viewsets.ModelViewSet):
+    queryset = Sign_Up_Model.objects.all()
+    serializer_class = SignupSerializer
+    permission_classes = []
+
+
+
+
+# class signup(ListCreateAPIView):
 #     queryset=Sign_Up_Model.objects.all()
-#     serializer_class = SignupSerializer
-#     ordering_field = [
-#         'user',
-#         'email',
-#         'password',
-#         'fname',
-#         'lname'
-#         ]
-
-
-class signup(ListCreateAPIView):
-    queryset=Sign_Up_Model.objects.all()
-    serializer_class=SignupSerializer
+#     serializer_class=SignupSerializer
 
 
 
