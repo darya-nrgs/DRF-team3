@@ -1,25 +1,27 @@
 from LogIn.models import Sign_Up_Model
 from LogIn.serializers import SignupSerializer
-# from rest_framework.viewsets import ModelViewSet
-from rest_framework.generics import CreateAPIView, ListCreateAPIView
+from rest_framework.viewsets import ModelViewSet
 from django.contrib.auth.models import User
-
-# Create your views here.
-# class Signupviewset(ModelViewSet):
-#     queryset=Sign_Up_Model.objects.all()
-#     serializer_class = SignupSerializer
-#     ordering_field = [
-#         'user',
-#         'email',
-#         'password',
-#         'fname',
-#         'lname'
-#         ]
+# from allauth.socialaccount.providers.google.views import GoogleOAuth2Adapter
+# from allauth.socialaccount.providers.oauth2.client import OAuth2Client
+# from rest_auth.registration.views import SocialConnectView
 
 
-class signup(ListCreateAPIView):
+# class GoogleLogin(SocialLoginView):
+#     adapter_class = GoogleOAuth2Adapter
+#     client_class = OAuth2Client
+
+
+class Signup(ModelViewSet):
     queryset=Sign_Up_Model.objects.all()
-    serializer_class=SignupSerializer
+    serializer_class = SignupSerializer
+    ordering_field = [
+        'user',
+        'email',
+        'password',
+        'fname',
+        'lname'
+        ]
 
 
 

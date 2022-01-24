@@ -1,20 +1,16 @@
 from django.urls import path, include
-from LogIn.views import signup
+from LogIn.views import Signup
 from rest_framework import routers
 
 app_name = "LogIn"
 
 
 
-# router = routers.SimpleRouter()
-# router.register('signup',Signupviewset , basename = "SignUp")
-
-# urlpatterns = [
-#     path("", include(router.urls)),
-
-# ]
+router = routers.SimpleRouter()
+router.register('signup',Signup , basename = "SignUp")
 
 urlpatterns = [
-    path("", signup.as_view())
+    path("", include(router.urls)),
 
 ]
+
