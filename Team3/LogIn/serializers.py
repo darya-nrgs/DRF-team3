@@ -17,7 +17,7 @@ class SignupSerializer(serializers.ModelSerializer):
         user = Sign_Up_Model(
             email=validated_data['email'],
             user=validated_data['user'],
-            password = make_password(validated_data['password']),
+            password = make_password(validated_data['password'],salt="0Rkm7Kb0oHcEGpR0"),
             fname=validated_data['fname'],
             lname=validated_data['lname'],
         )
