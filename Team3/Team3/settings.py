@@ -37,8 +37,22 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
-    'rest_framework',
+
+    'django.contrib.sites',
+    'allauth',
+    'allauth.account',
+    'rest_auth.registration',
+
+    'allauth.socialaccount',
+    'allauth.socialaccount.providers.google',
+
     'LogIn',
+    'guardian',
+
+    'rest_framework',
+    'rest_framework.authtoken',
+    'dj_rest_auth',
+
 
 
     
@@ -126,3 +140,23 @@ STATIC_URL = 'static/'
 # https://docs.djangoproject.com/en/4.0/ref/settings/#default-auto-field
 
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
+
+
+AUTHENTICATION_BACKENDS = [
+    'django.contrib.auth.backends.ModelBackend' ,
+    'guardian.backends.ObjectPermissionBackend' ,
+]
+REST_FRAMEWORK = {
+    'DEFAULT_AUTHENTICATION_CLASSES': [
+        'dj_rest_auth.jwt_auth.JWTCookieAuthentication',
+    ],
+    # 'DEFAULT_PERMISSION_CLASSES': [
+    #     '',
+    # ],
+}
+
+REST_USE_JWT = True
+JWT_AUTH_COOKIE = 'Team3-access'
+JWT_AUTH_REFRESH_COOKIE = 'Team3-refresh'
+SITE_ID =1 
+# EMAIL_BACKEND ='Team3.endof2021@gmail.com'

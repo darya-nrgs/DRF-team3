@@ -15,12 +15,26 @@ Including another URLconf
 """
 from django.contrib import admin
 from django.urls import path , include
+from dj_rest_auth.views import PasswordResetConfirmView
+from django.views.generic import TemplateView
+
+
+
+
 
 urlpatterns = [
     path('admin/', admin.site.urls),
-    # path('api-auth/', include('rest_framework.urls')),
-    path("signup/",include("LogIn.urls"))
-    # path('api/rest-auth/', include('dj_rest_auth.urls')),
-    # path('api/rest-auth/registration/', include('dj_rest_auth.registration.urls')),
+    path("",include("LogIn.urls")),
+    path('signup/rest-auth/', include('dj_rest_auth.urls')),
+    path('signup/rest-auth/registration/', include('dj_rest_auth.registration.urls')),
+    path('signup/rest-auth/password/reset/confirm/<uidb64>/<token>/', PasswordResetConfirmView.as_view(), name='password_reset_confirm'),
+    # path('signup/rest-auth/registration/account-confirm-email/(?P<key>[-:\w]+)/$', TemplateView.as_view(),name='account_confirm_email'),
+
+    
+    #Build a template to congradulate users for registration
+    
+    # path('auth/google', GoogleLogin.as_view(), name='google_login'),
+
 
 ]
+
