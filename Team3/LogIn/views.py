@@ -1,4 +1,4 @@
-from LogIn.models import Sign_Up_Model
+from LogIn.models import User
 from LogIn.serializers import SignupSerializer
 from rest_framework.viewsets import ModelViewSet
 from django.contrib.auth.models import User
@@ -13,7 +13,7 @@ from django.contrib.auth.models import User
 
 
 class Signup(ModelViewSet):
-    queryset=Sign_Up_Model.objects.all()
+    queryset=User.objects.all()
     serializer_class = SignupSerializer
     ordering_field = [
         'user',

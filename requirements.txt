@@ -40,4 +40,5 @@ sqlparse==0.4.2
 toml==0.10.2
 tzdata==2021.5
 urllib3==1.26.8
+UserManager==0.5.3
 zipp==3.6.0
