@@ -1,7 +1,7 @@
-from LogIn.models import User
+from LogIn.models import Users
 from LogIn.serializers import SignupSerializer
 from rest_framework.viewsets import ModelViewSet
-from django.contrib.auth.models import User
+# from django.contrib.auth.models import User
 # from allauth.socialaccount.providers.google.views import GoogleOAuth2Adapter
 # from allauth.socialaccount.providers.oauth2.client import OAuth2Client
 # from rest_auth.registration.views import SocialConnectView
@@ -13,7 +13,7 @@ from django.contrib.auth.models import User
 
 
 class Signup(ModelViewSet):
-    queryset=User.objects.all()
+    queryset=Users.objects.all()
     serializer_class = SignupSerializer
     ordering_field = [
         'user',

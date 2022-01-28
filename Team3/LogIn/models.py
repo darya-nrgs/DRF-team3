@@ -1,7 +1,7 @@
 from django.db import models
 from django.contrib.auth.models import AbstractBaseUser , BaseUserManager , PermissionsMixin
 from django.utils import timezone
-
+from django.db import models
 
 
 class MyUserManager(BaseUserManager):
@@ -11,29 +11,29 @@ class MyUserManager(BaseUserManager):
         if not email:
             raise ValueError('ایمیل را وارد کنید')
         
-        user = self.model(user= username , email=self.normalize_email(email))
+        user = self.model(username = username , email=self.normalize_email(email))
         user.set_password(password)
         user.save(using= self._db)
         return user
 
 
-    def create_superuser(self , email , password=None):
-        user=self.create_user(email , password=password)
+    def create_superuser(self ,username, email , password=None):
+        user=self.create_user(username, email , password=password)
         user.is_superuser=True
         user.is_staff= True
         user.save(using=self._db)
         return user
 
     
-    def create_staff(self , email , password=None):
-        user = self.create_user(email , password=password)
+    def create_staff(self ,username, email , password=None):
+        user = self.create_user(email ,username, password=password)
         user.is_staff=True
         user.save(using=self._db)
         return user
 
 
 
-class User(AbstractBaseUser , PermissionsMixin):
+class Users(AbstractBaseUser , PermissionsMixin):
     username = models.CharField(max_length=50 ,verbose_name='نام کاربری', unique=True , db_index=True)
     fname = models.CharField(max_length=50 ,verbose_name='نام' ) 
     lname= models.CharField(max_length=50,verbose_name='فامیل' )
