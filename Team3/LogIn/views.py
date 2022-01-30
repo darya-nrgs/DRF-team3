@@ -1,6 +1,7 @@
 from LogIn.models import Users
 from LogIn.serializers import SignupSerializer
 from rest_framework.viewsets import ModelViewSet
+from LogIn.permissions import IsSuperUserOrStaffReadOnly , IsSuperUser ,AllowAny
 # from django.contrib.auth.models import User
 # from allauth.socialaccount.providers.google.views import GoogleOAuth2Adapter
 # from allauth.socialaccount.providers.oauth2.client import OAuth2Client
@@ -12,16 +13,21 @@ from rest_framework.viewsets import ModelViewSet
 #     client_class = OAuth2Client
 
 
-class Signup(ModelViewSet):
+class UserRegister(ModelViewSet):
     queryset=Users.objects.all()
     serializer_class = SignupSerializer
-    ordering_field = [
-        'user',
-        'email',
-        'password',
-        'fname',
-        'lname'
-        ]
+    ordering_field = []
+
+
+    def get_permissions(self):
+        if self.action in ['is_verified' ,'is_active' ,'is_superuser' ,'is_staff','created_at','updated_at','date_joined']:
+            permission_classes = [IsSuperUserOrStaffReadOnly]
+        else:
+            permission_classes= [AllowAny]
+
+    
+
+
 
 
 

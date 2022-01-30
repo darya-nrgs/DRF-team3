@@ -5,7 +5,7 @@ from django.db import models
 
 
 class MyUserManager(BaseUserManager):
-    def create_user(self , username , is_superuser ,email=None , password=None):
+    def create_user(self , username ,email=None , password=None):
         if not username:
             raise ValueError('نام کاربری را وارد کنید')
         if email:
@@ -36,10 +36,10 @@ class MyUserManager(BaseUserManager):
 
 
 class Users(AbstractBaseUser , PermissionsMixin):
-    username = models.CharField(max_length=50 ,verbose_name='نام کاربری', unique=True , db_index=True)
-    fname = models.CharField(max_length=50 ,verbose_name='نام' ) 
-    lname= models.CharField(max_length=50,verbose_name='فامیل' )
-    email = models.EmailField(max_length=50 ,verbose_name='ایمیل' )
+    username = models.CharField(max_length=50 , unique=True , db_index=True)
+    fname = models.CharField(max_length=50 ) 
+    lname= models.CharField(max_length=50 )
+    email = models.EmailField(max_length=50 )
     is_verified = models.BooleanField(default=False)
     is_active = models.BooleanField(default=True)
     is_superuser = models.BooleanField(default= False) 
@@ -52,8 +52,8 @@ class Users(AbstractBaseUser , PermissionsMixin):
     USERNAME_FIELD = 'username'
     REQUIRED_FIELD = []
 
-    def __str__(self):
-        return self.email
+    # def __str__(self):
+    #     return self.username
     
     def has_perm(self, perm, obj=None):
         "Does the user have a specific permission?"
