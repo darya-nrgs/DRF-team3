@@ -8,12 +8,6 @@ class IsSuperUser(BasePermission):
         )
 
 
-class AllowAny(BasePermission):
-    def has_permission(self, request, view):
-        return bool(
-            request.user and request.user.is_allowany
-        )
-
 
 # class IsStaffOrReadOnly(BasePermission):
 #     def has_permission(self, request, view):

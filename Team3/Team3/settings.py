@@ -24,9 +24,10 @@ SECRET_KEY = 'django-insecure-0vu*wwqg&c4__cjtmrspl99@kz(8vff#!0f3ru+g41m3@e(0t$
 
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
-AUTH_USER_MODEL = 'LogIn.Users'
+AUTH_USER_MODEL = 'UserModel.Users'
 ALLOWED_HOSTS = []
-
+import socket
+socket.getaddrinfo('localhost', 25)
 
 # Application definition
 
@@ -47,7 +48,7 @@ INSTALLED_APPS = [
     'allauth.socialaccount',
     'allauth.socialaccount.providers.google',
 
-    'LogIn',
+    'UserModel',
     'guardian',
 
     'rest_framework',
@@ -161,3 +162,5 @@ JWT_AUTH_COOKIE = 'Team3-access'
 JWT_AUTH_REFRESH_COOKIE = 'Team3-refresh'
 SITE_ID =1 
 # EMAIL_BACKEND ='Team3.endof2021@gmail.com'
+# EMAIL_HOST = 'Team3.endof2021@gmail.com'
+ACCOUNT_EMAIL_VERIFICATION = 'none'
