@@ -5,10 +5,14 @@ from UserModel.models import Users
 # from django.contrib.auth import get_user_model
 
 
-# class SignupSerializer(serializers.ModelSerializer):
-#     class Meta:
-#         model = Users
-#         fields = '__all__'
+class SignupSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = Users
+        fields = ['username','fname','lname','email']
+class SignupSerializer1(serializers.ModelSerializer):
+    class Meta:
+        model = Users
+        fields = '__all__'
 #         extra_kwargs = {'password': {'write_only': True}}
 
     # def create(self, validated_data):

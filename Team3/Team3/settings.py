@@ -152,9 +152,13 @@ REST_FRAMEWORK = {
     'DEFAULT_AUTHENTICATION_CLASSES': [
         'dj_rest_auth.jwt_auth.JWTCookieAuthentication',
     ],
+
     # 'DEFAULT_PERMISSION_CLASSES': [
     #     '',
     # ],
+}
+REST_AUTH_SERIALIZERS = {
+    'USER_DETAILS_SERIALIZER': 'UserModel.serializers.SignupSerializer',
 }
 
 REST_USE_JWT = True

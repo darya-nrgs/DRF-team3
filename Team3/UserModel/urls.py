@@ -1,14 +1,14 @@
 from django.urls import path, include
-# from UserModel.views import UserRegister
+from UserModel.views import UserRegister
 from rest_framework import routers
 # from rest_framework_simplejwt import views as jwt_views
 
-app_name = "LogIn"
+app_name = "UserModel"
 
 
 
 router = routers.SimpleRouter()
-# router.register('signup',UserRegister, basename = "SignUp")
+router.register('signup',UserRegister, basename = "SignUp")
 
 urlpatterns = [
     path("", include(router.urls)),

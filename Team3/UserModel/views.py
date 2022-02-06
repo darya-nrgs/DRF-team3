@@ -1,7 +1,7 @@
-# from LogIn.models import Users
-# from LogIn.serializers import SignupSerializer
-# from rest_framework.viewsets import ModelViewSet
-# from LogIn.permissions import IsSuperUserOrStaffReadOnly , IsSuperUser
+from .models import Users
+from .serializers import SignupSerializer1
+from rest_framework.viewsets import ModelViewSet
+from .permissions import IsSuperUserOrStaffReadOnly , IsSuperUser
 # from allauth.socialaccount.providers.google.views import GoogleOAuth2Adapter
 # from allauth.socialaccount.providers.oauth2.client import OAuth2Client
 # from rest_auth.registration.views import SocialConnectView
@@ -12,11 +12,11 @@
 #     client_class = OAuth2Client
 
 
-# class UserRegister(ModelViewSet):
-#     queryset=Users.objects.all()
-#     serializer_class = SignupSerializer
-#     ordering_field = []
-#     permission_classes = (IsSuperUserOrStaffReadOnly,)
+class UserRegister(ModelViewSet):
+    queryset=Users.objects.all()
+    serializer_class = SignupSerializer1
+    ordering_field = []
+    permission_classes = (IsSuperUserOrStaffReadOnly,)
 
     
 
