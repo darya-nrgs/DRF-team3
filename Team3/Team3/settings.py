@@ -152,16 +152,17 @@ REST_FRAMEWORK = {
     'DEFAULT_AUTHENTICATION_CLASSES': [
         'dj_rest_auth.jwt_auth.JWTCookieAuthentication',
     ],
-
     # 'DEFAULT_PERMISSION_CLASSES': [
     #     '',
     # ],
 }
 REST_AUTH_SERIALIZERS = {
     'USER_DETAILS_SERIALIZER': 'UserModel.serializers.SignupSerializer',
-    # 'LOGIN_SERIALIZER': 'UserModel.serializers.LoginUserSerializer',
+
+    'LOGIN_SERIALIZER': 'UserModel.serializers.SignInUserSerializer',
 
 }
+
 
 REST_USE_JWT = True
 JWT_AUTH_COOKIE = 'Team3-access'

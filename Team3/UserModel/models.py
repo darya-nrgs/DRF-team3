@@ -51,7 +51,7 @@ class Users(AbstractBaseUser , PermissionsMixin):
     is_deleted = models.BooleanField( default=False) 
 
     objects = MyUserManager()
-    USERNAME_FIELD = 'email'
+    USERNAME_FIELD = 'username'
     REQUIRED_FIELD = []
 
     # def __str__(self):
