@@ -43,7 +43,7 @@ INSTALLED_APPS = [
     'django.contrib.sites',
     'allauth',
     'allauth.account',
-    'rest_auth.registration',
+    'dj_rest_auth.registration',
 
     'allauth.socialaccount',
     'allauth.socialaccount.providers.google',
@@ -159,6 +159,8 @@ REST_FRAMEWORK = {
 }
 REST_AUTH_SERIALIZERS = {
     'USER_DETAILS_SERIALIZER': 'UserModel.serializers.SignupSerializer',
+    # 'LOGIN_SERIALIZER': 'UserModel.serializers.LoginUserSerializer',
+
 }
 
 REST_USE_JWT = True

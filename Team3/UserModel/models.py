@@ -1,3 +1,5 @@
+from cgi import test
+import email
 from django.contrib.auth.models import AbstractBaseUser , BaseUserManager , PermissionsMixin
 from django.utils import timezone
 from django.db import models
@@ -38,7 +40,7 @@ class Users(AbstractBaseUser , PermissionsMixin):
     username = models.CharField(max_length=50 , unique=True , db_index=True)
     fname = models.CharField(max_length=50 ) 
     lname= models.CharField(max_length=50 )
-    email = models.EmailField(max_length=50 )
+    email = models.EmailField(max_length=50 , unique=True )
     is_verified = models.BooleanField(default=False)
     is_active = models.BooleanField(default=True)
     is_superuser = models.BooleanField(default= False) 
@@ -46,9 +48,10 @@ class Users(AbstractBaseUser , PermissionsMixin):
     created_at = models.DateTimeField(auto_now_add=True)  
     updated_at = models.DateTimeField(auto_now_add=True)
     date_joined = models.DateTimeField(default=timezone.now)
+    is_deleted = models.BooleanField( default=False) 
 
     objects = MyUserManager()
-    USERNAME_FIELD = 'username'
+    USERNAME_FIELD = 'email'
     REQUIRED_FIELD = []
 
     # def __str__(self):
