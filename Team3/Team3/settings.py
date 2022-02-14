@@ -159,9 +159,11 @@ REST_FRAMEWORK = {
 REST_AUTH_SERIALIZERS = {
     'USER_DETAILS_SERIALIZER': 'UserModel.serializers.SignupSerializer',
 
-    'LOGIN_SERIALIZER': 'UserModel.serializers.SignInUserSerializer',
+    'LOGIN_SERIALIZER': 'UserModel.serializers.SignInSerializer',
 
 }
+
+
 
 
 REST_USE_JWT = True

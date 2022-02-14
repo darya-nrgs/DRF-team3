@@ -1,8 +1,8 @@
 from django.urls import path, include
-from UserModel.views import UserRegister
+from UserModel.views import UserRegister 
 from rest_framework import routers
-# from rest_framework_simplejwt import views as jwt_views
-# from rest_framework_simplejwt.views import TokenObtainPairView
+from rest_framework_simplejwt.views import TokenObtainPairView
+from .serializers import SignInSerializer
 
 app_name = "UserModel"
 
@@ -14,6 +14,7 @@ router.register('signup',UserRegister, basename = "SignUp"),
 
 urlpatterns = [
     path("", include(router.urls)),
+    path('registration', TokenObtainPairView.as_view(serializer_class=SignInSerializer)),
     # path("login/",Login.as_view(),name="login")
-    # path('login',TokenObtainPairView.as_view(serializer_class=CustomJWTSerializer), ),
+    # path('login',UserSignIn.as_view(),name="login" ),
 ]

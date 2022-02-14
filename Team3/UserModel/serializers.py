@@ -1,27 +1,45 @@
 from rest_framework import serializers
 from UserModel.models import Users
-# import re
-# from rest_auth.views.LoginView import authenticate
+from dj_rest_auth.serializers import LoginSerializer
+
+
 from rest_framework_simplejwt.serializers import TokenObtainPairSerializer
 
-class SignInUserSerializer(TokenObtainPairSerializer):
+class SignInSerializer(TokenObtainPairSerializer ):
     class Meta:
         model = Users
+    def validate(self, attrs):
+        credentials = {
+            'username': '',
+            'password': attrs.get("password")
+        }
+        user_obj = Users.objects.filter(email=attrs.get("username")).first() or Users.objects.filter(username=attrs.get("username")).first()
+        if user_obj:
+            credentials['username'] = user_obj.username
+
+        return super().validate(credentials)
+        
+# class SignInSerializer(LoginSerializer):
+#     class Meta:
+        
+#         model = Users
+
+#     def _validate_username_email(self, EmailUsername, password):
+#         if email and password:
+#             user = self.authenticate(EmailUsername=email, password=password)
+#         elif username and password:
+#             user = self.authenticate(EmailUsername=username, password=password)
+#         else:
+#             msg = _('Must include either "username" or "email" and "password".')
+#             raise exceptions.ValidationError(msg)
+
+#         return user
+
+#     EmailUsername = serializers.CharField()
+#     password = serializers.CharField(
+#         style={'input_type': 'password'}, trim_whitespace=False)
     
-        def validate(self, attrs):
-            credentials = {
-                'username': '',
-                'password': attrs.get("password")
-            }
 
-            # This is answering the original question, but do whatever you need here. 
-            # For example in my case I had to check a different model that stores more user info
-            # But in the end, you should obtain the username to continue.
-            user_obj = Users.objects.filter(email=attrs.get("username")).first() or Users.objects.filter(username=attrs.get("username")).first()
-            if user_obj:
-                credentials['username'] = user_obj.username
-
-            return super().validate(credentials)
 
 
 
@@ -54,34 +72,7 @@ class SignupSerializerAdmin(serializers.ModelSerializer):
 #         else:
 #             return False
     
-    
-    
 
-    # def validate(self, attrs):
-    #     email = attrs.get('phone')
-    #     password = attrs.get('password')
-
-    #     if email and password:
-    #         if Users.objects.filter(email=email).exists():
-    #             user = authenticate(request=self.context.get('request'),
-    #                                 email=email, password=password)
-
-    #         else:
-    #             msg = {'detail': 'Phone number is not registered.',
-    #                    'register': False}
-    #             raise serializers.ValidationError(msg)
-
-    #         if not user:
-    #             msg = {
-    #                 'detail': 'Unable to log in with provided credentials.', 'register': True}
-    #             raise serializers.ValidationError(msg, code='authorization')
-
-    #     else:
-    #         msg = 'Must include "username" and "password".'
-    #         raise serializers.ValidationError(msg, code='authorization')
-
-    #     attrs['user'] = user
-    #     return attrs
 
 
 
