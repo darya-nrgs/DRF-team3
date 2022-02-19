@@ -4,20 +4,22 @@ from django.contrib.auth import authenticate
 import re
 
 
-UserModel = Users
 class SignInSerializer(serializers.Serializer):
-    usernameoremail = serializers.CharField(required=False, allow_blank=True)
+    class Meta:
+        UserModel=Users
+
+    UsernameOREmail = serializers.CharField(required=True)
     password = serializers.CharField(style={'input_type': 'password'})
 
 
     
     def validate(self, attrs):
-        usernameoremail = attrs.get('usernameoremail')
+        UsernameOREmail = attrs.get('UsernameOREmail')
         password = attrs.get('password')
         
         regex = r'\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Z|a-z]{2,}\b'
-        if(re.fullmatch(regex, usernameoremail)):
-            email = usernameoremail
+        if(re.fullmatch(regex, UsernameOREmail)):
+            email = UsernameOREmail
             password = attrs.get('password')
 
             if email and password:
@@ -29,11 +31,11 @@ class SignInSerializer(serializers.Serializer):
                                         username=a.username, password=password)
                                        
                 else:
-                    msg = ("as")
+                    msg = ("email is not registered")
                     raise serializers.ValidationError(msg)
 
                 if not user:
-                    msg = ("asdasd")
+                    msg = ("Unable to log in with provided credentials")
                     raise serializers.ValidationError(msg, code='authorization')
 
             else:
@@ -45,7 +47,7 @@ class SignInSerializer(serializers.Serializer):
             
             
         else:
-            username = usernameoremail
+            username = UsernameOREmail
             password = attrs.get('password')
 
             if username and password:
@@ -54,7 +56,7 @@ class SignInSerializer(serializers.Serializer):
                                         username=username, password=password)
 
                 else:
-                    msg = {'detail': 'Phone number is not registered.',
+                    msg = {'detail': 'username is not registered.',
                         'register': False}
                     raise serializers.ValidationError(msg)
 
