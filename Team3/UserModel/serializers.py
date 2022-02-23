@@ -7,10 +7,16 @@ class SignInSerializer(serializers.Serializer):
     class Meta:
         UserModel=Users
 
+    def validate_username(self , value):
+        filter_list = ['@' , '.']
+        for i in filter_list:
+            if i in value:
+                raise serializers.ValidationError("Don't use bad world! : {}".format(i))
+
     UsernameOREmail = serializers.CharField(required=True)
     password = serializers.CharField(style={'input_type': 'password'})
 
-
+    
     
     def validate(self, attrs):
         emailORusername = Users.objects.filter(email=attrs.get("UsernameOREmail")).first() or Users.objects.filter(username=attrs.get("UsernameOREmail")).first()

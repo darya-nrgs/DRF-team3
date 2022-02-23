@@ -1,8 +1,8 @@
-from cgi import test
-import email
+from signal import raise_signal
 from django.contrib.auth.models import AbstractBaseUser , BaseUserManager , PermissionsMixin
 from django.utils import timezone
 from django.db import models
+from pydantic import BaseModel , ValidationError , validator
 
 
 class MyUserManager(BaseUserManager):
@@ -50,13 +50,30 @@ class Users(AbstractBaseUser , PermissionsMixin):
     date_joined = models.DateTimeField(default=timezone.now)
     is_deleted = models.BooleanField( default=False) 
 
+
+
     objects = MyUserManager()
     USERNAME_FIELD = 'username'
     REQUIRED_FIELD = []
 
-    # def __str__(self):
-    #     return self.username
+
     
+    
+
+
+    
+
+ 
+
+
+    
+    # @validator("username")
+    # def username_must_not_contain(cls , Usrnm):
+    #     if "@" in Usrnm :
+    #         raise ValueError("Must not contain a @")
+    #     return Usrnm.value
+
+
     def has_perm(self, perm, obj=None):
         "Does the user have a specific permission?"
         # Simplest possible answer: Yes, always
