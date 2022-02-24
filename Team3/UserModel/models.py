@@ -1,4 +1,5 @@
-from signal import raise_signal
+from pickletools import read_int4
+from django.core.validators import RegexValidator
 from django.contrib.auth.models import AbstractBaseUser , BaseUserManager , PermissionsMixin
 from django.utils import timezone
 from django.db import models
@@ -36,8 +37,9 @@ class MyUserManager(BaseUserManager):
 
 
 
-class Users(AbstractBaseUser , PermissionsMixin):
-    username = models.CharField(max_length=50 , unique=True , db_index=True)
+class Users(AbstractBaseUser , PermissionsMixin): 
+    usernamee = RegexValidator(r'^[A-Za-z0-9]+$')
+    username = models.CharField(max_length=50 , unique=True , db_index=True, validators=[usernamee])
     fname = models.CharField(max_length=50 ) 
     lname= models.CharField(max_length=50 )
     email = models.EmailField(max_length=50 , unique=True )
@@ -56,22 +58,6 @@ class Users(AbstractBaseUser , PermissionsMixin):
     USERNAME_FIELD = 'username'
     REQUIRED_FIELD = []
 
-
-    
-    
-
-
-    
-
- 
-
-
-    
-    # @validator("username")
-    # def username_must_not_contain(cls , Usrnm):
-    #     if "@" in Usrnm :
-    #         raise ValueError("Must not contain a @")
-    #     return Usrnm.value
 
 
     def has_perm(self, perm, obj=None):
