@@ -31,6 +31,8 @@ socket.getaddrinfo('localhost', 25)
 
 # Application definition
 
+CORS_ORIGIN_ALLOW_ALL=True
+
 INSTALLED_APPS = [
     'django.contrib.admin',
     'django.contrib.auth',
@@ -63,9 +65,9 @@ INSTALLED_APPS = [
     
 ]
 
-CORS_ALLOWED_ORIGINS = [
-    'http://localhost:3030',
-]
+# CORS_ALLOWED_ORIGINS = [
+#     'http://localhost:3030',
+# ]
 
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
@@ -184,4 +186,5 @@ JWT_AUTH_REFRESH_COOKIE = 'Team3-refresh'
 SITE_ID =1 
 # EMAIL_BACKEND ='Team3.endof2021@gmail.com'
 # EMAIL_HOST = 'Team3.endof2021@gmail.com'
+EMAIL_BACKEND = 'django.core.mail.backends.console.EmailBackend'
 ACCOUNT_EMAIL_VERIFICATION = 'none'
