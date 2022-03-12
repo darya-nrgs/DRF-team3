@@ -2,6 +2,10 @@
 from django.utils.translation import gettext_lazy as _
 from rest_framework import exceptions
 from django.http import JsonResponse
+from rest_framework import serializers
+from rest_framework.response import Response
+from rest_framework import status
+
 
 class SimpleMiddleware:
     def __init__(self, get_response):
@@ -11,15 +15,10 @@ class SimpleMiddleware:
         response = self.get_response(request)
         if request.user.username != "" and request.user.is_deleted == True:
             # if request.user.is_deleted == True:
-            print(request.user.is_deleted)
-            # and request.user.is_deleted == True
-            # a = Users.objects.first
-        
-            # msg = _('Must include email and password')
-            # raise exceptions.ValidationError(msg,402)
-            # return JsonResponse({'logout': True})
-
-        # Code to be executed for each request/response after
-        # the view is called.
+            # print(request.user.is_deleted)
+            return Response(
+            {'detail': _('Password reset e-mail has been sent.')},
+            status=status.HTTP_200_OK,
+        )
 
         return response
