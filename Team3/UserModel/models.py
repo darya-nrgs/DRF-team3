@@ -1,4 +1,3 @@
-from pickletools import read_int4
 from django.core.validators import RegexValidator
 from django.contrib.auth.models import AbstractBaseUser , BaseUserManager , PermissionsMixin
 from django.utils import timezone
@@ -39,7 +38,7 @@ class MyUserManager(BaseUserManager):
 
 class Users(AbstractBaseUser , PermissionsMixin): 
     usernamee = RegexValidator(r'^[A-Za-z0-9]+$')
-    username = models.CharField(max_length=50 , unique=True , db_index=True, validators=[usernamee])
+    username = models.CharField(max_length=50 , unique=True , db_index=True, validators=[usernamee ], error_messages={'invalid_choice': 'INVALID!!11'})
     fname = models.CharField(max_length=50 ) 
     lname= models.CharField(max_length=50 )
     email = models.EmailField(max_length=50 , unique=True )
@@ -53,11 +52,10 @@ class Users(AbstractBaseUser , PermissionsMixin):
     is_deleted = models.BooleanField( default=False) 
 
 
-
     objects = MyUserManager()
     USERNAME_FIELD = 'username'
     REQUIRED_FIELD = []
-
+    # ACCOUNT_EMAIL_REQUIRED=True
 
 
     def has_perm(self, perm, obj=None):
