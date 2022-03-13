@@ -41,6 +41,7 @@ INSTALLED_APPS = [
     'django.contrib.messages',
     'django.contrib.staticfiles',
     'django_filters',
+    
 
 
     'django.contrib.sites',
@@ -52,6 +53,7 @@ INSTALLED_APPS = [
     'allauth.socialaccount.providers.google',
 
     'UserModel',
+    'Category',
     'guardian',
 
     'rest_framework',
@@ -162,12 +164,14 @@ AUTHENTICATION_BACKENDS = [
 REST_FRAMEWORK = {
     'DEFAULT_AUTHENTICATION_CLASSES': [
         'dj_rest_auth.jwt_auth.JWTCookieAuthentication',
+        
     ],
-    'DEFAULT_FILTER_BACKENDS': [
-        'django_filters.rest_framework.DjangoFilterBackend']
-    # 'DEFAULT_PERMISSION_CLASSES': [
-    #     '',
-    # ],
+    
+    # 'DEFAULT_FILTER_BACKENDS': [
+    #     'django_filters.rest_framework.DjangoFilterBackend'],
+    #     'DEFAULT_FILTER_BACKENDS':
+    #         ['django_filters.rest_framework.DjangoFilterBackend']
+
 }
 REST_AUTH_SERIALIZERS = {
     'USER_DETAILS_SERIALIZER': 'UserModel.serializers.SignupSerializer',

@@ -28,5 +28,6 @@ urlpatterns = [
     path('signup/rest-auth/registration/', include('dj_rest_auth.registration.urls')),
     path('signup/rest-auth/password/reset/confirm/<uidb64>/<token>/', PasswordResetConfirmView.as_view(), name='password_reset_confirm'),
     path('account/', include('allauth.urls')),
+    path('category/',include("Category.urls", namespace='cat')),
 ]
 
