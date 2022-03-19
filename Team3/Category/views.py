@@ -7,11 +7,8 @@ from django_filters.rest_framework import DjangoFilterBackend
 class CategoryView(generics.ListCreateAPIView):
     queryset=category.objects.all()
     serializer_class=CategorySerializers
-    permission_class=[IsStaffOrReadOnly]
-    search_fields = [
-    "title"
-]
+    permission_classes = (IsStaffOrReadOnly,)
     filter_backends = [DjangoFilterBackend]
-    filterset_fields = ["title"]
-    
+    filterset_fields = ['title']
+    search_fields = ['title']
     

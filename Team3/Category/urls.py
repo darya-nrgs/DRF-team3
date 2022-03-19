@@ -4,6 +4,6 @@ from .views import CategoryView
 app_name = "UserModel"
 
 urlpatterns = [
-    path("cat/",CategoryView.as_view() ,name='category'),
+    path("",CategoryView.as_view() ,name='category'),
 
 ]
