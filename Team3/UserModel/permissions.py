@@ -1,4 +1,3 @@
-from ctypes.wintypes import BOOL
 from rest_framework.permissions import BasePermission , SAFE_METHODS
 
 class IsSuperUser(BasePermission):
