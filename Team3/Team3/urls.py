@@ -15,12 +15,19 @@ Including another URLconf
 """
 from django.contrib import admin
 from django.urls import path , include
+from dj_rest_auth.views import PasswordResetConfirmView
+
+
+
+
 
 urlpatterns = [
     path('admin/', admin.site.urls),
-    # path('api-auth/', include('rest_framework.urls')),
-    path("signup/",include("LogIn.urls"))
-    # path('api/rest-auth/', include('dj_rest_auth.urls')),
-    # path('api/rest-auth/registration/', include('dj_rest_auth.registration.urls')),
-
+    path("",include("UserModel.urls")),
+    path('signup/rest-auth/', include('dj_rest_auth.urls')),
+    path('signup/rest-auth/registration/', include('dj_rest_auth.registration.urls')),
+    path('signup/rest-auth/password/reset/confirm/<uidb64>/<token>/', PasswordResetConfirmView.as_view(), name='password_reset_confirm'),
+    path('account/', include('allauth.urls')),
+    path('category/',include("Category.urls", namespace='cat')),
 ]
+

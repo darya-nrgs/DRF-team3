@@ -5,7 +5,6 @@
 ###my ignores###
 media
 .venv
-venv_team3
 venv
 .env
 env
@@ -20,6 +19,7 @@ local_settings.py
 db.sqlite3
 db.sqlite3-journal
 media
+migrations
 # Django #
 
 

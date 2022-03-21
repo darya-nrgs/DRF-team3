@@ -14,21 +14,24 @@ from pathlib import Path
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
-
+from decouple import config 
 
 # Quick-start development settings - unsuitable for production
 # See https://docs.djangoproject.com/en/4.0/howto/deployment/checklist/
 
 # SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = 'django-insecure-0vu*wwqg&c4__cjtmrspl99@kz(8vff#!0f3ru+g41m3@e(0t$'
+SECRET_KEY = config('SECRET_KEY')
 
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
-
+AUTH_USER_MODEL = 'UserModel.Users'
 ALLOWED_HOSTS = []
-
+import socket
+socket.getaddrinfo('localhost', 25)
 
 # Application definition
+
+CORS_ORIGIN_ALLOW_ALL=True
 
 INSTALLED_APPS = [
     'django.contrib.admin',
@@ -37,12 +40,36 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
+    'django_filters',
+    
+
+
+    'django.contrib.sites',
+    'allauth',
+    'allauth.account',
+    'dj_rest_auth.registration',
+
+    'allauth.socialaccount',
+    'allauth.socialaccount.providers.google',
+
+    'UserModel',
+    'Category',
+    'guardian',
+
     'rest_framework',
-    'LogIn',
+    'rest_framework.authtoken',
+    'dj_rest_auth',
+    'roadmap',
+    'corsheaders',
+
 
 
     
 ]
+
+# CORS_ALLOWED_ORIGINS = [
+#     'http://localhost:3030',
+# ]
 
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
@@ -52,6 +79,9 @@ MIDDLEWARE = [
     'django.contrib.auth.middleware.AuthenticationMiddleware',
     'django.contrib.messages.middleware.MessageMiddleware',
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
+    'UserModel.middleware.SimpleMiddleware',
+    'corsheaders.middleware.CorsMiddleware',
+    'django.middleware.common.CommonMiddleware',
 ]
 
 ROOT_URLCONF = 'Team3.urls'
@@ -126,3 +156,40 @@ STATIC_URL = 'static/'
 # https://docs.djangoproject.com/en/4.0/ref/settings/#default-auto-field
 
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
+
+AUTHENTICATION_BACKENDS = [
+    'django.contrib.auth.backends.ModelBackend' ,
+    'guardian.backends.ObjectPermissionBackend' ,
+]
+REST_FRAMEWORK = {
+    'DEFAULT_AUTHENTICATION_CLASSES': [
+        'dj_rest_auth.jwt_auth.JWTCookieAuthentication',
+        
+    ],
+    
+    # 'DEFAULT_FILTER_BACKENDS': [
+    #     'django_filters.rest_framework.DjangoFilterBackend'],
+    #     'DEFAULT_FILTER_BACKENDS':
+    #         ['django_filters.rest_framework.DjangoFilterBackend']
+
+}
+REST_AUTH_SERIALIZERS = {
+    'USER_DETAILS_SERIALIZER': 'UserModel.serializers.SignupSerializer',
+    'LOGIN_SERIALIZER' : 'UserModel.serializers.SignInSerializer',
+
+}
+
+ACCOUNT_EMAIL_REQUIRED=True
+
+
+
+
+
+REST_USE_JWT = True
+JWT_AUTH_COOKIE = 'Team3-access'
+JWT_AUTH_REFRESH_COOKIE = 'Team3-refresh'
+SITE_ID =1 
+# EMAIL_BACKEND ='Team3.endof2021@gmail.com'
+# EMAIL_HOST = 'Team3.endof2021@gmail.com'
+EMAIL_BACKEND = 'django.core.mail.backends.console.EmailBackend'
+ACCOUNT_EMAIL_VERIFICATION = 'none'

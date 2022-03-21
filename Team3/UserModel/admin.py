@@ -1,5 +1,8 @@
 from django.contrib import admin
-from . import models
+from .models import  Users
 
 # Register your models here.
-admin.site.register(models.Sign_Up_Model)
+
+
+admin.site.register(Users)
+
