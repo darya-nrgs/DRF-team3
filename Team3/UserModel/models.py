@@ -41,7 +41,7 @@ class Users(AbstractBaseUser , PermissionsMixin):
     username = models.CharField(max_length=50 , unique=True , db_index=True, validators=[usernamee ], error_messages={'invalid_choice': 'INVALID!!11'})
     fname = models.CharField(max_length=50 ) 
     lname= models.CharField(max_length=50 )
-    email = models.EmailField(max_length=50 , unique=True )
+    email = models.EmailField(max_length=50 , unique=True ,null=True)
     is_verified = models.BooleanField(default=False)
     is_active = models.BooleanField(default=True)
     is_superuser = models.BooleanField(default= False) 
