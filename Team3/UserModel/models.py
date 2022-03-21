@@ -2,28 +2,39 @@ from django.core.validators import RegexValidator
 from django.contrib.auth.models import AbstractBaseUser , BaseUserManager , PermissionsMixin
 from django.utils import timezone
 from django.db import models
-from pydantic import BaseModel , ValidationError , validator
+
 
 
 class MyUserManager(BaseUserManager):
-    def create_user(self , username ,email=None , password=None):
+    def create_user(self , username ,email, password=None):
         if not username:
             raise ValueError('نام کاربری را وارد کنید')
-        if email:
-            user = self.model(username = username , email=self.normalize_email(email))
-            # raise ValueError('ایمیل را وارد کنید')
-        else:
-            user = self.model(username = username )
-        
+        if not email:
+            raise ValueError('Users must have an email address.')
+
+        user = self.model(username=username, email=self.normalize_email(email))
         user.set_password(password)
-        user.save(using= self._db)
+        user.save()
+
         return user
 
 
-    def create_superuser(self ,username , password=None):
-        user=self.create_user(username , password=password)
-        user.is_superuser=True
-        user.is_staff= True
+    def create_superuser(self,username, email, password=None):
+        if not email:
+            raise ValueError("User must have an email")
+        if not password:
+            raise ValueError("User must have a password")
+        if not username:
+            raise ValueError("User must have a full name")
+
+        user = self.model(
+            email=self.normalize_email(email)
+        )
+        user.username = username
+        user.set_password(password)
+        user.admin = True
+        user.staff = True
+        user.active = True
         user.save(using=self._db)
         return user
 
@@ -54,8 +65,8 @@ class Users(AbstractBaseUser , PermissionsMixin):
 
     objects = MyUserManager()
     USERNAME_FIELD = 'username'
-    REQUIRED_FIELD = []
-    # ACCOUNT_EMAIL_REQUIRED=True
+    REQUIRED_FIELD = ['email']
+    
 
 
     def has_perm(self, perm, obj=None):
