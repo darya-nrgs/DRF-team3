@@ -1,5 +1,3 @@
-from tabnanny import verbose
-from turtle import title
 from django.db import models
 
 
@@ -8,10 +6,15 @@ class category(models.Model):
         verbose_name= "دسته بندی"
         verbose_name_plural= "دسته بندی ها"
     title=models.CharField(max_length=60, unique=True )
+    thumbnail = models.ImageField(upload_to="images/",verbose_name="تصویر بند انگشتی")
+    
     
     
     def __str__(self):
         return self.title
+    def get_image(self):
+        return "/media/"+str(self.thumbnail)
+
     
     
 

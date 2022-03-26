@@ -180,7 +180,10 @@ REST_AUTH_SERIALIZERS = {
 }
 
 ACCOUNT_EMAIL_REQUIRED=True
+STATIC_URL = '/static/'
 
+MEDIA_URL = '/media/'
+MEDIA_ROOT = BASE_DIR / 'media/'
 
 
 
