@@ -18,7 +18,6 @@ __pycache__/
 local_settings.py
 db.sqlite3
 db.sqlite3-journal
-media
 migrations
 # Django #
 
@@ -54,6 +53,9 @@ share/python-wheels/
 .installed.cfg
 *.egg
 MANIFEST
+media/
+uploads/
+image/
 
 # PyInstaller
 #  Usually these files are written by a python script from a template

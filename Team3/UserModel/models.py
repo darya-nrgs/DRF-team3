@@ -30,9 +30,11 @@ class MyUserManager(BaseUserManager):
         user = self.model(username = username,email=None)
         # user.username = username
         user.set_password(password)
-        user.admin = True
-        user.staff = True
-        user.active = True
+        user.is_superuser=True
+        user.is_admin = True
+        user.is_staff = True
+        user.is_active = True
+        user.is_verified = True
         user.save(using=self._db)
         return user
 
