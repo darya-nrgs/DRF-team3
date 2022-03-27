@@ -1,5 +1,7 @@
+from xmlrpc.client import boolean
 from django.db import models
-
+from django.utils import timezone
+from UserModel.models import Users
 # Create your models here.
 class Hashtag(models.Model):
     class Meta:
@@ -7,3 +9,20 @@ class Hashtag(models.Model):
         verbose_name_plural= "برچسب ها"
         
     title=models.CharField(max_length=60 , unique=True )
+    
+    
+class roadmapmodel(models.Model):
+    title = models.CharField(max_length=50)
+    created_at = models.DateTimeField(default=timezone.now)
+    date_modified = models.DateTimeField(auto_now=True)
+    is_deletef = models.BooleanField(default=False)
+    description = models.TextField(max_length=500)
+    user = models.ForeignKey(Users, editable=False, on_delete=models.CASCADE)
+    thumbnail = models.ImageField(upload_to="images/")
+    
+    
+    
+    def __str__(self):
+        return self.title
+    def get_image(self):
+        return "/media/roadmap"+str(self.thumbnail)

@@ -1,5 +1,5 @@
 from rest_framework import serializers
-from .models import Hashtag
+from .models import Hashtag,roadmapmodel
 
 
 
@@ -7,4 +7,10 @@ from .models import Hashtag
 class HashtagSerializers(serializers.ModelSerializer):
     class Meta:
         model =Hashtag
+        fields ='__all__'
+        
+
+class roadmap(serializers.ModelSerializer):
+    class Meta:
+        model =roadmapmodel
         fields ='__all__'

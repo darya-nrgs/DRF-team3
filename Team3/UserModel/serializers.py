@@ -50,7 +50,7 @@ class SignInSerializer(serializers.Serializer):
 class SignupSerializer(serializers.ModelSerializer):
     class Meta:
         model = Users
-        fields = ['username','fname','lname','email','is_deleted']
+        fields = ['username','fname','lname','email','is_deleted',"is_staff"]
 
 
 
