@@ -2,6 +2,7 @@ from xmlrpc.client import boolean
 from django.db import models
 from django.utils import timezone
 from UserModel.models import Users
+from Team3 import settings
 # Create your models here.
 class Hashtag(models.Model):
     class Meta:
@@ -17,7 +18,7 @@ class roadmapmodel(models.Model):
     date_modified = models.DateTimeField(auto_now=True)
     is_deletef = models.BooleanField(default=False)
     description = models.TextField(max_length=500)
-    user = models.ForeignKey(Users, editable=False, on_delete=models.CASCADE)
+    author = models.ForeignKey(settings.AUTH_USER_MODEL,on_delete=models.CASCADE)
     thumbnail = models.ImageField(upload_to="images/")
     
     

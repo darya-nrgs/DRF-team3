@@ -3,6 +3,8 @@ from .serializers import HashtagSerializers,roadmap
 from rest_framework import generics
 from django_filters.rest_framework import DjangoFilterBackend
 from rest_framework.viewsets import ModelViewSet
+from rest_framework.response import Response
+from rest_framework import status
 
 # Create your views here.
 
@@ -12,6 +14,14 @@ from rest_framework.viewsets import ModelViewSet
 class roadmap(ModelViewSet):
     queryset=roadmapmodel.objects.all()
     serializer_class = roadmap
+    
+    def post(self, request, format=None):
+        """Post companies data."""
+        serializer = roadmap(data=request.data)
+        if serializer.is_valid():
+            serializer.save(author=request.user) # pass current user
+            return Response(serializer.data, status=status.HTTP_201_CREATED)
+        return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
     # def current_user(request):
     #     current_user = request.user
         
