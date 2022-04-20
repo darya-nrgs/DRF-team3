@@ -1,3 +1,4 @@
+from pyexpat import model
 from xmlrpc.client import boolean
 from django.db import models
 from django.utils import timezone
@@ -27,3 +28,10 @@ class roadmapmodel(models.Model):
         return self.title
     def get_image(self):
         return "/media/roadmap"+str(self.thumbnail)
+
+class Steps(models.Model):
+    title = models.CharField(max_length=50)
+    description = models.TextField(max_length=500)
+    # p_id = models.ForeignKey(on_delete=models.ManyToManyField())
+    p_id = models.ForeignKey('self',on_delete=models.OneToOneField,null=True,blank=True)
+
