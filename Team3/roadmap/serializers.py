@@ -16,3 +16,10 @@ class roadmap(serializers.ModelSerializer):
         fields ='__all__'
         extra_kwargs = {'author': {'default': serializers.CurrentUserDefault()}}
         # extra_kwargs = {'author': {'read_only':True}}
+
+
+class Steps(serializers.ModelSerializer):
+    class Meta:
+        models=Steps
+        fields='__all__'
+        extra_kwargs = {'p_id': {'default': serializers.CurrentUserDefault()}}
