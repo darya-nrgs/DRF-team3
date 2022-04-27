@@ -15,13 +15,31 @@ class roadmap(ModelViewSet):
     queryset=roadmapmodel.objects.all()
     serializer_class = roadmap
     
-    def post(self, request, format=None):
-        """Post companies data."""
-        serializer = roadmap(data=request.data)
-        if serializer.is_valid():
-            serializer.save(author=request.user) # pass current user
-            return Response(serializer.data, status=status.HTTP_201_CREATED)
-        return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
+    def perform_create(self, serializer):
+        # print("asd")
+        serializer.save(author=self.request.user)
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    # def post(self, request, format=None):
+    #     """Post companies data."""
+    #     serializer = roadmap(data=request.data)
+    #     if serializer.is_valid():
+    #         serializer.save(author=request.user) # pass current user
+    #         return Response(serializer.data, status=status.HTTP_201_CREATED)
+    #     return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
     # def current_user(request):
     #     current_user = request.user
         
