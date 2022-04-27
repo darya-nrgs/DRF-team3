@@ -189,7 +189,6 @@ REST_USE_JWT = True
 JWT_AUTH_COOKIE = 'Team3-access'
 JWT_AUTH_REFRESH_COOKIE = 'Team3-refresh'
 SITE_ID =1 
-# EMAIL_BACKEND ='Team3.endof2021@gmail.com'
-# EMAIL_HOST = 'Team3.endof2021@gmail.com'
+
 EMAIL_BACKEND = 'django.core.mail.backends.console.EmailBackend'
 ACCOUNT_EMAIL_VERIFICATION = 'none'

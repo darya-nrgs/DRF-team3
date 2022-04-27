@@ -19,7 +19,7 @@ class roadmapmodel(models.Model):
     date_modified = models.DateTimeField(auto_now=True)
     is_deleted = models.BooleanField(default=False)
     description = models.TextField(max_length=500)
-    author = models.ForeignKey(settings.AUTH_USER_MODEL,on_delete=models.CASCADE)
+    author = models.ForeignKey(settings.AUTH_USER_MODEL,on_delete=models.SET_NULL,null=True)
     thumbnail = models.ImageField(upload_to="images/")
     
     
@@ -33,5 +33,6 @@ class Steps(models.Model):
     title = models.CharField(max_length=50)
     description = models.TextField(max_length=500)
     # p_id = models.ForeignKey(on_delete=models.ManyToManyField())
-    p_id = models.ForeignKey('self',on_delete=models.OneToOneField,null=True,blank=True)
+    p_id = models.ForeignKey('self',on_delete=models.PROTECT,related_name='+',null=True,blank=True)
+    
 
