@@ -1,5 +1,6 @@
+from attr import field
 from rest_framework import serializers
-from .models import Hashtag,roadmapmodel
+from .models import Hashtag, Steps,roadmapmodel
 
 
 
@@ -9,7 +10,11 @@ class HashtagSerializers(serializers.ModelSerializer):
         model =Hashtag
         fields ='__all__'
         
-
+class Stepss(serializers.ModelSerializer):
+    class Meta:
+        model = Steps
+        fields = '__all__'
+    
 class roadmap(serializers.ModelSerializer):
     
     # def is_named_bar(self, roadmapmodel):

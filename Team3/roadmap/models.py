@@ -32,7 +32,6 @@ class roadmapmodel(models.Model):
 class Steps(models.Model):
     title = models.CharField(max_length=50)
     description = models.TextField(max_length=500)
-    # p_id = models.ForeignKey(on_delete=models.ManyToManyField())
     p_id = models.ForeignKey('self',on_delete=models.PROTECT,related_name='+',null=True,blank=True)
     
 
