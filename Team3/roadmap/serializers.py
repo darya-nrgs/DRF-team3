@@ -1,5 +1,10 @@
+from attr import field
 from rest_framework import serializers
+<<<<<<< HEAD
 from .models import Hashtag,roadmapmodel,Steps
+=======
+from .models import Hashtag, Steps,roadmapmodel
+>>>>>>> 26c23966502aa4d561f3a9a03950127a14633d5e
 
 
 
@@ -9,7 +14,11 @@ class HashtagSerializers(serializers.ModelSerializer):
         model =Hashtag
         fields ='__all__'
         
-
+class Stepss(serializers.ModelSerializer):
+    class Meta:
+        model = Steps
+        fields = '__all__'
+    
 class roadmap(serializers.ModelSerializer):
     
 
