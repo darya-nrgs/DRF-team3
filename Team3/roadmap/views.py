@@ -1,41 +1,74 @@
-<<<<<<< HEAD
-from .models import Hashtag,roadmapmodel
-from .serializers import HashtagSerializers,roadmap
-=======
-from pyparsing import null_debug_action
-from .models import Hashtag, Steps,roadmapmodel
-from .serializers import HashtagSerializers,roadmap,Stepss
-from rest_framework import generics
-from django_filters.rest_framework import DjangoFilterBackend
->>>>>>> 26c23966502aa4d561f3a9a03950127a14633d5e
+from psutil import users
+from UserModel.models import Users
+from .models import HashtagModels, StepsModels,RoadmapModels,LikeModels
+from .serializers import HashtagSerializers,RoadmapSerializers,StepsSerializers ,LikeSerializers
 from rest_framework.viewsets import ModelViewSet
 from rest_framework.response import Response
 from rest_framework import status
+from rest_framework.permissions import IsAuthenticated
+from django_filters.rest_framework import DjangoFilterBackend
+from rest_framework import generics 
+from rest_framework.mixins import UpdateModelMixin , DestroyModelMixin
 
 # Create your views here.
 
 
-# class HasgtagView():
-class steps(ModelViewSet):
-    queryset=Steps.objects.all()
-    serializer_class = Stepss
-class roadmap(ModelViewSet):
-    queryset=roadmapmodel.objects.all()
-    serializer_class = roadmap
-<<<<<<< HEAD
-    def create(self, request, *args, **kwargs): 
-        serializer = self.get_serializer(data=request.data)
-        serializer.is_valid(raise_exception=True) 
+# class HasgtagViews(ModelViewSet):
+#     queryset = HashtagModels
+#     serializer_class=HashtagSerializers
 
-        serializer.save(author=request.user)
-        headers = self.get_success_headers(serializer.data) 
-        return Response(serializer.data, status=status.HTTP_201_CREATED, headers=headers)
+class StepsViews(ModelViewSet):
+    queryset=StepsModels.objects.all()
+    serializer_class = StepsSerializers
+class RoadmapViews(ModelViewSet):
+    queryset=RoadmapModels.objects.all()
+    serializer_class = RoadmapSerializers
+    permission_classes = [IsAuthenticated]
 
-=======
+
+
     
     def perform_create(self, serializer_class):
         serializer_class.save(author=self.request.user)
->>>>>>> 26c23966502aa4d561f3a9a03950127a14633d5e
+
+
+class LikesViews(generics.CreateAPIView, UpdateModelMixin, DestroyModelMixin):
+    queryset =LikeModels.objects.all()
+    serializer_class =LikeSerializers
+    permission_classes=[IsAuthenticated]
+    filter_backends = [DjangoFilterBackend]
+
+    def get_object(self):
+        roadmap = self.request.query_params.get('RoadmapModels')
+        user = self.request.user.id
+        return self.get_queryset().filter(roadmap=roadmap, user=user)
+
+    def post(self, request, *args, **kwargs):
+        data = self.get_data(request)
+        serializer = self.get_serializer(data=data)
+        serializer.is_valid(raise_exception=True)
+        serializer.save()
+        return Response('Like has been saved')
+
+    def put(self, request, *args, **kwargs):
+        data = self.get_data(request)
+        like_instance = LikeModels.objects.get(user=request.user, post_id=int(data['post']))  # you should include 'post' while making PUT requests
+        serializer = self.get_serializer(instance=like_instance, data=data)
+        serializer.is_valid(raise_exception=True)
+        serializer.save()
+        return Response('Your response')
+
+    def get_data(self, request):
+        data = request.data.copy()
+        data['roadmap'] = self.request.query_params.get('RoadmapModels')
+        data['user'] = request.user.id
+        return data
+
+    
+    def perform_create(self, serializer_class):
+        serializer_class.save(author=self.request.user)
+
+
     
     
     

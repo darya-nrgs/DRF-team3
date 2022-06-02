@@ -1,11 +1,9 @@
-from pyexpat import model
-from xmlrpc.client import boolean
 from django.db import models
 from django.utils import timezone
 from UserModel.models import Users
 from Team3 import settings
 # Create your models here.
-class Hashtag(models.Model):
+class HashtagModels(models.Model):
     class Meta:
         verbose_name='برچسب'
         verbose_name_plural= "برچسب ها"
@@ -13,7 +11,7 @@ class Hashtag(models.Model):
     title=models.CharField(max_length=60 , unique=True )
     
     
-class roadmapmodel(models.Model):
+class RoadmapModels(models.Model):
     title = models.CharField(max_length=50)
     created_at = models.DateTimeField(default=timezone.now)
     date_modified = models.DateTimeField(auto_now=True)
@@ -21,7 +19,7 @@ class roadmapmodel(models.Model):
     description = models.TextField(max_length=500)
     author = models.ForeignKey(settings.AUTH_USER_MODEL,on_delete=models.SET_NULL,null=True)
     thumbnail = models.ImageField(upload_to="images/")
-    
+
     
     
     def __str__(self):
@@ -29,9 +27,24 @@ class roadmapmodel(models.Model):
     def get_image(self):
         return "/media/roadmap"+str(self.thumbnail)
 
-class Steps(models.Model):
+class StepsModels(models.Model):
     title = models.CharField(max_length=50)
     description = models.TextField(max_length=500)
     p_id = models.ForeignKey('self',on_delete=models.PROTECT,related_name='+',null=True,blank=True)
-    
+    roadmap=models.ForeignKey(RoadmapModels , on_delete=models.CASCADE)  
 
+class LikeModels(models.Model):
+    like= models.BooleanField(default=False)
+    roadmap=models.ForeignKey(RoadmapModels, on_delete=models.CASCADE , related_name="Likes" , blank=True)
+    User_likes = models.ForeignKey(Users,on_delete=models.CASCADE , blank=True)
+
+    
+    
+    def total_likes(self):
+        return self.likes.count()
+    
+    def __str__(self):
+        like_dislike = int(self.state)
+        return ['Dislike', 'Like'][like_dislike]
+
+    
