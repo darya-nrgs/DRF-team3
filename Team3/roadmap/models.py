@@ -3,14 +3,6 @@ from django.utils import timezone
 from UserModel.models import Users
 from Team3 import settings
 # Create your models here.
-class HashtagModels(models.Model):
-    class Meta:
-        verbose_name='برچسب'
-        verbose_name_plural= "برچسب ها"
-        
-    title=models.CharField(max_length=60 , unique=True )
-    
-    
 class RoadmapModels(models.Model):
     title = models.CharField(max_length=50)
     created_at = models.DateTimeField(default=timezone.now)
@@ -18,7 +10,7 @@ class RoadmapModels(models.Model):
     is_deleted = models.BooleanField(default=False)
     description = models.TextField(max_length=500)
     author = models.ForeignKey(settings.AUTH_USER_MODEL,on_delete=models.SET_NULL,null=True)
-    thumbnail = models.ImageField(upload_to="images/")
+    thumbnail = models.ImageField(upload_to="images/" , null=True)
 
     
     
@@ -33,7 +25,19 @@ class StepsModels(models.Model):
     p_id = models.ForeignKey('self',on_delete=models.PROTECT,related_name='+',null=True,blank=True)
     roadmap=models.ForeignKey(RoadmapModels , on_delete=models.CASCADE)  
 
+
+class HashtagModels(models.Model):
+    class Meta:
+        verbose_name='برچسب'
+        verbose_name_plural= "برچسب ها"
+        
+    title=models.CharField(max_length=60 , unique=True )
+    hashtag=models.ForeignKey(RoadmapModels , on_delete=models.CASCADE)
+
+
 class LikeModels(models.Model):
+    class Meta:
+        unique_together = ('User_likes', 'roadmap')
     like= models.BooleanField(default=False)
     roadmap=models.ForeignKey(RoadmapModels, on_delete=models.CASCADE , related_name="Likes" , blank=True)
     User_likes = models.ForeignKey(Users,on_delete=models.CASCADE , blank=True)

@@ -1,4 +1,3 @@
-from attr import field
 from rest_framework import serializers
 from .models import HashtagModels, StepsModels,RoadmapModels , LikeModels
 
@@ -24,6 +23,7 @@ class LikeSerializers(serializers.ModelSerializer):
     class Meta:
         model = LikeModels
         fields='__all__'
+    
 
     
     
