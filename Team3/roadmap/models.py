@@ -50,5 +50,20 @@ class LikeModels(models.Model):
     def __str__(self):
         like_dislike = int(self.state)
         return ['Dislike', 'Like'][like_dislike]
+    
+    
+class Comment(models.Model):
+    roadmap = models.ForeignKey(RoadmapModels,on_delete=models.CASCADE,related_name='comments')
+    name = models.ForeignKey(Users,on_delete=models.CASCADE , blank=True)
+    email = models.EmailField()
+    body = models.TextField()
+    created_on = models.DateTimeField(auto_now_add=True)
+    active = models.BooleanField(default=False)
+
+    class Meta:
+        ordering = ['created_on']
+
+    def __str__(self):
+        return 'Comment {} by {}'.format(self.body, self.name)
 
     

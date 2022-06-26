@@ -1,5 +1,5 @@
-from .models import HashtagModels, StepsModels,RoadmapModels,LikeModels
-from .serializers import HashtagSerializers,RoadmapSerializers,StepsSerializers ,LikeSerializers
+from .models import HashtagModels, StepsModels,RoadmapModels,LikeModels,Comment
+from .serializers import HashtagSerializers,RoadmapSerializers,StepsSerializers ,LikeSerializers,CommentSerializers
 from rest_framework.viewsets import ModelViewSet
 from rest_framework.response import Response
 from rest_framework.permissions import IsAuthenticated
@@ -71,7 +71,9 @@ class LikesViews(generics.CreateAPIView, UpdateModelMixin, DestroyModelMixin):
         serializer_class.save(author=self.request.user)
 
 
-    
+class CommentViews(ModelViewSet):
+    queryset=Comment.objects.all()
+    serializer_class = CommentSerializers
     
     
     
