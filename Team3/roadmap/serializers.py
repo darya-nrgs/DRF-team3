@@ -1,10 +1,12 @@
 from rest_framework import serializers
 from .models import HashtagModels, StepsModels,RoadmapModels , LikeModels,Comment
+from .models import HashtagModels, StepsModels,RoadmapModels , LikeModels ,CommentModels
 
 
-class HashtagSerializers(serializers.ModelSerializer):
+class RoadmapSerializers(serializers.ModelSerializer):
+    
     class Meta:
-        model =HashtagModels
+        model =RoadmapModels
         fields ='__all__'
         
 class StepsSerializers(serializers.ModelSerializer):
@@ -12,17 +14,21 @@ class StepsSerializers(serializers.ModelSerializer):
         model = StepsModels
         fields = '__all__'
     
-class RoadmapSerializers(serializers.ModelSerializer):
-    
-    class Meta:
-        model =RoadmapModels
-        fields ='__all__'
 
+class HashtagSerializers(serializers.ModelSerializer):
+    class Meta:
+        model =HashtagModels
+        fields ='__all__'
 
 class LikeSerializers(serializers.ModelSerializer):
     class Meta:
         model = LikeModels
         fields='__all__'
+
+class CommentSerializers(serializers.ModelSerializer):
+    class Meta:
+        model = CommentModels
+        fields ='__all__'
     
 class CommentSerializers(serializers.ModelSerializer):
     class Meta:

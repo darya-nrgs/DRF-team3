@@ -1,5 +1,7 @@
 from .models import HashtagModels, StepsModels,RoadmapModels,LikeModels,Comment
 from .serializers import HashtagSerializers,RoadmapSerializers,StepsSerializers ,LikeSerializers,CommentSerializers
+from .models import HashtagModels, StepsModels,RoadmapModels,LikeModels , CommentModels
+from .serializers import HashtagSerializers,RoadmapSerializers,StepsSerializers ,LikeSerializers , CommentSerializers
 from rest_framework.viewsets import ModelViewSet
 from rest_framework.response import Response
 from rest_framework.permissions import IsAuthenticated
@@ -7,26 +9,26 @@ from django_filters.rest_framework import DjangoFilterBackend
 from rest_framework import generics 
 from rest_framework.mixins import UpdateModelMixin , DestroyModelMixin
 
-# Create your views here.
-class HasgtagViews(ModelViewSet):
-    queryset = HashtagModels
-    serializer_class=HashtagSerializers
+
+class RoadmapViews(ModelViewSet):
+    queryset=RoadmapModels.objects.all()
+    serializer_class = RoadmapSerializers
+
+    def get_permissions(self):
+        if self.action in []
+
+    def perform_create(self, serializer_class):
+        serializer_class.save(author=self.request.user)
 
 
 class StepsViews(ModelViewSet):
     queryset=StepsModels.objects.all()
     serializer_class = StepsSerializers
 
-    
-class RoadmapViews(ModelViewSet):
-    queryset=RoadmapModels.objects.all()
-    serializer_class = RoadmapSerializers
-    permission_classes = [IsAuthenticated]
 
-
-    def perform_create(self, serializer_class):
-        serializer_class.save(author=self.request.user)
-
+class HasgtagViews(ModelViewSet):
+    queryset = HashtagModels
+    serializer_class=HashtagSerializers
 
 
 class LikesViews(generics.CreateAPIView, UpdateModelMixin, DestroyModelMixin):
@@ -59,11 +61,10 @@ class LikesViews(generics.CreateAPIView, UpdateModelMixin, DestroyModelMixin):
     # def delete(self, request, *args, **kwargs):
     #     return self.destroy(request, *args, **kwargs)
 
-    # add the data from param and token to a copy of the request body 
-    # to use with the serializers
+
     def get_data(self, request):
         data = request.data.copy()
-        data['roadmap'] = self.request.query_params.get('roadmap')
+        # data['roadmap'] = self.request.query_params.get('roadmap')
         data['user'] = request.user.id
         return data
     

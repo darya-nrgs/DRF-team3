@@ -37,15 +37,16 @@ class HashtagModels(models.Model):
 
 class LikeModels(models.Model):
     class Meta:
-        unique_together = ('User_likes', 'roadmap')
+        unique_together = ('user', 'roadmap')
     like= models.BooleanField(default=False)
     roadmap=models.ForeignKey(RoadmapModels, on_delete=models.CASCADE , related_name="Likes" , blank=True)
-    User_likes = models.ForeignKey(Users,on_delete=models.CASCADE , blank=True)
+    user = models.ForeignKey(Users,on_delete=models.CASCADE , blank=True)
 
     
     
     def total_likes(self):
         return self.likes.count()
+
     
     def __str__(self):
         like_dislike = int(self.state)
@@ -65,5 +66,11 @@ class Comment(models.Model):
 
     def __str__(self):
         return 'Comment {} by {}'.format(self.body, self.name)
+
+
+class CommentModels(models.Model):
+    comment = models.TextField()
+    user = models.ForeignKey(Users, on_delete=models.CASCADE , blank=True) 
+    roadmap = models.ForeignKey(RoadmapModels, on_delete=models.CASCADE , blank=True)
 
     
