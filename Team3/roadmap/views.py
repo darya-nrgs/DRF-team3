@@ -14,8 +14,8 @@ class RoadmapViews(ModelViewSet):
     queryset=RoadmapModels.objects.all()
     serializer_class = RoadmapSerializers
 
-    def get_permissions(self):
-        if self.action in []
+    # def get_permissions(self):
+    #     if self.action in []
 
     def perform_create(self, serializer_class):
         serializer_class.save(author=self.request.user)
