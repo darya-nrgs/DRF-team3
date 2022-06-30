@@ -1,6 +1,5 @@
-from .models import HashtagModels, StepsModels,RoadmapModels,LikeModels,Comment
-from .serializers import HashtagSerializers,RoadmapSerializers,StepsSerializers ,LikeSerializers,CommentSerializers
-from .models import HashtagModels, StepsModels,RoadmapModels,LikeModels , CommentModels
+from warnings import filters
+from .models import HashtagModels, StepsModels,RoadmapModels,LikeModels , CommentModel
 from .serializers import HashtagSerializers,RoadmapSerializers,StepsSerializers ,LikeSerializers , CommentSerializers
 from rest_framework.viewsets import ModelViewSet
 from rest_framework.response import Response
@@ -8,14 +7,13 @@ from rest_framework.permissions import IsAuthenticated
 from django_filters.rest_framework import DjangoFilterBackend
 from rest_framework import generics 
 from rest_framework.mixins import UpdateModelMixin , DestroyModelMixin
+from rest_framework.filters import SearchFilter
 
 
 class RoadmapViews(ModelViewSet):
     queryset=RoadmapModels.objects.all()
     serializer_class = RoadmapSerializers
 
-    # def get_permissions(self):
-    #     if self.action in []
 
     def perform_create(self, serializer_class):
         serializer_class.save(author=self.request.user)
@@ -26,16 +24,19 @@ class StepsViews(ModelViewSet):
     serializer_class = StepsSerializers
 
 
-class HasgtagViews(ModelViewSet):
-    queryset = HashtagModels
+
+class HashtagViews(ModelViewSet):
+    queryset = HashtagModels.objects.all()
     serializer_class=HashtagSerializers
+    filter_backends = [DjangoFilterBackend , SearchFilter ]
+    filterset_fields = ['title']
+    search_fields = ['title']
 
 
 class LikesViews(generics.CreateAPIView, UpdateModelMixin, DestroyModelMixin):
     queryset =LikeModels.objects.all()
     serializer_class =LikeSerializers
     permission_classes=[IsAuthenticated]
-    filter_backends = [DjangoFilterBackend]
 
     def get_object(self):
         roadmap = self.request.query_params.get('roadmap')
@@ -71,10 +72,12 @@ class LikesViews(generics.CreateAPIView, UpdateModelMixin, DestroyModelMixin):
     def perform_create(self, serializer_class):
         serializer_class.save(author=self.request.user)
 
-
 class CommentViews(ModelViewSet):
-    queryset=Comment.objects.all()
+    queryset=CommentModel.objects.all()
     serializer_class = CommentSerializers
+
+    def perform_create(self, serializer_class):
+        serializer_class.save(author=self.request.user)
     
     
     

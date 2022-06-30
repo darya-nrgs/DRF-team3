@@ -2,6 +2,7 @@ from django.db import models
 from django.utils import timezone
 from UserModel.models import Users
 from Team3 import settings
+from Category.models import category
 # Create your models here.
 class RoadmapModels(models.Model):
     title = models.CharField(max_length=50)
@@ -9,8 +10,9 @@ class RoadmapModels(models.Model):
     date_modified = models.DateTimeField(auto_now=True)
     is_deleted = models.BooleanField(default=False)
     description = models.TextField(max_length=500)
-    author = models.ForeignKey(settings.AUTH_USER_MODEL,on_delete=models.SET_NULL,null=True)
+    author = models.ForeignKey(settings.AUTH_USER_MODEL,null=True,on_delete=models.SET_NULL)
     thumbnail = models.ImageField(upload_to="images/" , null=True)
+    category = models.ForeignKey(category,null=True, blank=True, on_delete=models.SET_NULL)
 
     
     
@@ -24,6 +26,7 @@ class StepsModels(models.Model):
     description = models.TextField(max_length=500)
     p_id = models.ForeignKey('self',on_delete=models.PROTECT,related_name='+',null=True,blank=True)
     roadmap=models.ForeignKey(RoadmapModels , on_delete=models.CASCADE)  
+    # user = models.ForeignKey(Users,on_delete=models.CASCADE , blank=True)
 
 
 class HashtagModels(models.Model):
@@ -32,7 +35,7 @@ class HashtagModels(models.Model):
         verbose_name_plural= "برچسب ها"
         
     title=models.CharField(max_length=60 , unique=True )
-    hashtag=models.ForeignKey(RoadmapModels , on_delete=models.CASCADE)
+    roadmap=models.ForeignKey(RoadmapModels , on_delete=models.CASCADE, related_name="hashtag" , blank=True)
 
 
 class LikeModels(models.Model):
@@ -53,7 +56,7 @@ class LikeModels(models.Model):
         return ['Dislike', 'Like'][like_dislike]
     
     
-class Comment(models.Model):
+class CommentModel(models.Model):
     roadmap = models.ForeignKey(RoadmapModels,on_delete=models.CASCADE,related_name='comments')
     name = models.ForeignKey(Users,on_delete=models.CASCADE , blank=True)
     email = models.EmailField()
@@ -68,9 +71,6 @@ class Comment(models.Model):
         return 'Comment {} by {}'.format(self.body, self.name)
 
 
-class CommentModels(models.Model):
-    comment = models.TextField()
-    user = models.ForeignKey(Users, on_delete=models.CASCADE , blank=True) 
-    roadmap = models.ForeignKey(RoadmapModels, on_delete=models.CASCADE , blank=True)
+
 
     

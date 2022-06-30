@@ -1,6 +1,5 @@
 from rest_framework import serializers
-from .models import HashtagModels, StepsModels,RoadmapModels , LikeModels,Comment
-from .models import HashtagModels, StepsModels,RoadmapModels , LikeModels ,CommentModels
+from .models import HashtagModels, StepsModels,RoadmapModels , LikeModels ,CommentModel
 
 
 class RoadmapSerializers(serializers.ModelSerializer):
@@ -27,13 +26,10 @@ class LikeSerializers(serializers.ModelSerializer):
 
 class CommentSerializers(serializers.ModelSerializer):
     class Meta:
-        model = CommentModels
+        model = CommentModel
         fields ='__all__'
     
-class CommentSerializers(serializers.ModelSerializer):
-    class Meta:
-        model = Comment
-        fields='__all__'
+
     
     
     
