@@ -77,7 +77,7 @@ class CommentViews(ModelViewSet):
     serializer_class = CommentSerializers
 
     def perform_create(self, serializer_class):
-        serializer_class.save(author=self.request.user)
+        serializer_class.save(name=self.request.user)
     
     
     
