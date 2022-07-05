@@ -17,7 +17,7 @@ class RoadmapModels(models.Model):
     
     
     def __str__(self):
-        return self.title
+        return str(self.id)
     def get_image(self):
         return "/media/roadmap"+str(self.thumbnail)
 
@@ -66,9 +66,10 @@ class CommentModel(models.Model):
 
     class Meta:
         ordering = ['created_on']
+    
+    
+    
 
-    def __str__(self):
-        return 'Comment {} by {}'.format(self.body, self.name)
 
 
 
