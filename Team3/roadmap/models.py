@@ -4,15 +4,29 @@ from UserModel.models import Users
 from Team3 import settings
 from Category.models import category
 # Create your models here.
+
+class HashtagModels(models.Model):
+    class Meta:
+        verbose_name='برچسب'
+        verbose_name_plural= "برچسب ها"
+        
+    title=models.CharField(max_length=60 , unique=True )
+    
+    def __str__(self):
+        return self.title
+
+
 class RoadmapModels(models.Model):
     title = models.CharField(max_length=50)
     created_at = models.DateTimeField(default=timezone.now)
     date_modified = models.DateTimeField(auto_now=True)
-    is_deleted = models.BooleanField(default=False)
+    # نباید نشون داده بشه is deleted
+    is_deleted = models.BooleanField(default=False ,)
     description = models.TextField(max_length=500)
     author = models.ForeignKey(settings.AUTH_USER_MODEL,null=True,on_delete=models.SET_NULL)
     thumbnail = models.ImageField(upload_to="images/" , null=True)
     category = models.ForeignKey(category,null=True, blank=True, on_delete=models.SET_NULL)
+    hashtag = models.ForeignKey(HashtagModels,null=True, blank=True, on_delete=models.SET_NULL)
 
     
     
@@ -26,16 +40,7 @@ class StepsModels(models.Model):
     description = models.TextField(max_length=500)
     p_id = models.ForeignKey('self',on_delete=models.PROTECT,related_name='+',null=True,blank=True)
     roadmap=models.ForeignKey(RoadmapModels , on_delete=models.CASCADE)  
-    # user = models.ForeignKey(Users,on_delete=models.CASCADE , blank=True)
 
-
-class HashtagModels(models.Model):
-    class Meta:
-        verbose_name='برچسب'
-        verbose_name_plural= "برچسب ها"
-        
-    title=models.CharField(max_length=60 , unique=True )
-    roadmap=models.ForeignKey(RoadmapModels , on_delete=models.CASCADE, related_name="hashtag" , blank=True)
 
 
 class LikeModels(models.Model):

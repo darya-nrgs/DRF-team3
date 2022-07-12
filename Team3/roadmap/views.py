@@ -27,6 +27,7 @@ class StepsViews(ModelViewSet):
 
 class HashtagViews(ModelViewSet):
     queryset = HashtagModels.objects.all()
+    
     serializer_class=HashtagSerializers
     filter_backends = [DjangoFilterBackend , SearchFilter ]
     filterset_fields = ['title']
