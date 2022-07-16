@@ -117,7 +117,7 @@ WSGI_APPLICATION = 'Team3.wsgi.application'
 DATABASES = {
     'default': {
         'ENGINE'  : 'django.db.backends.mysql', # <-- UPDATED line 
-        'NAME'    : 'mytestdb',                 # <-- UPDATED line 
+        'NAME'    : 'Team3',                 # <-- UPDATED line 
         'USER'    : 'saeed',                     # <-- UPDATED line
         'PASSWORD': 'Secret_1234',              # <-- UPDATED line
         'HOST'    : 'localhost',                # <-- UPDATED line
