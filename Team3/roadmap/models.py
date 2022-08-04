@@ -3,6 +3,7 @@ from django.utils import timezone
 from UserModel.models import Users
 from Team3 import settings
 from Category.models import category
+
 # Create your models here.
 
 class HashtagModels(models.Model):
@@ -55,11 +56,11 @@ class LikeModels(models.Model):
     def total_likes(self):
         return self.likes.count()
 
-    
     def __str__(self):
         like_dislike = int(self.state)
         return ['Dislike', 'Like'][like_dislike]
-    
+
+
     
 class CommentModel(models.Model):
     roadmap = models.ForeignKey(RoadmapModels,on_delete=models.CASCADE,related_name='comments')

@@ -59,10 +59,3 @@ class SignupSerializerAdmin(serializers.ModelSerializer):
     class Meta:
         model = Users
         fields = '__all__'
-        
-        
-    
-
-
-
-

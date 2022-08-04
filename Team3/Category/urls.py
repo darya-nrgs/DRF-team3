@@ -1,5 +1,5 @@
-from django.urls import path, include
-from .views import CategoryView
+from django.urls import path
+from .views import CategoryView 
 
 app_name = "UserModel"
 

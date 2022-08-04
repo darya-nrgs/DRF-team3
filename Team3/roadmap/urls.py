@@ -13,6 +13,7 @@ router.register('hashtags', HashtagViews,basename = "hashtags")
 router.register('r', RoadmapViews,basename = "roadmap")
 
 urlpatterns = [
-    path("likes/<int:pk>/",LikesViews.as_view() ,name='like'),
+    # <int:pk>/
+    path("likes/",LikesViews.as_view() ,name='like'),
     path("", include(router.urls)),
 ]

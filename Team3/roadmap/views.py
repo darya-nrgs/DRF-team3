@@ -1,4 +1,3 @@
-from warnings import filters
 from .models import HashtagModels, StepsModels,RoadmapModels,LikeModels , CommentModel
 from .serializers import HashtagSerializers,RoadmapSerializers,StepsSerializers ,LikeSerializers , CommentSerializers
 from rest_framework.viewsets import ModelViewSet
@@ -10,13 +9,17 @@ from rest_framework.mixins import UpdateModelMixin , DestroyModelMixin
 from rest_framework.filters import SearchFilter
 
 
+
 class RoadmapViews(ModelViewSet):
     queryset=RoadmapModels.objects.all()
     serializer_class = RoadmapSerializers
+    filter_backends = [SearchFilter , DjangoFilterBackend]
+    search_fields = ['title','description','category__title','hashtag__title']
 
 
     def perform_create(self, serializer_class):
         serializer_class.save(author=self.request.user)
+    
 
 
 class StepsViews(ModelViewSet):
@@ -27,11 +30,8 @@ class StepsViews(ModelViewSet):
 
 class HashtagViews(ModelViewSet):
     queryset = HashtagModels.objects.all()
-    
     serializer_class=HashtagSerializers
-    filter_backends = [DjangoFilterBackend , SearchFilter ]
-    filterset_fields = ['title']
-    search_fields = ['title']
+
 
 
 class LikesViews(generics.CreateAPIView, UpdateModelMixin, DestroyModelMixin):
