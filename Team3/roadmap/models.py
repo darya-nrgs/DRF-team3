@@ -26,8 +26,8 @@ class RoadmapModels(models.Model):
     description = models.TextField(max_length=500)
     author = models.ForeignKey(settings.AUTH_USER_MODEL,null=True,on_delete=models.SET_NULL)
     thumbnail = models.ImageField(upload_to="images/" , null=True)
-    category = models.ForeignKey(category,null=True, blank=True, on_delete=models.SET_NULL)
-    hashtag = models.ForeignKey(HashtagModels,null=True, blank=True, on_delete=models.SET_NULL)
+    category = models.ForeignKey(category,null=True, blank=True, on_delete=models.SET_NULL , related_name='category')
+    hashtag = models.ForeignKey(HashtagModels,null=True, blank=True, on_delete=models.SET_NULL , related_name='hashtag')
 
     
     

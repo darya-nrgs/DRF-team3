@@ -3,10 +3,14 @@ from .models import HashtagModels, StepsModels,RoadmapModels , LikeModels ,Comme
 
 
 class RoadmapSerializers(serializers.ModelSerializer):
-    
+    like_count = serializers.IntegerField(
+        source='Likes.count',
+        read_only=True
+    )
     class Meta:
-        model =RoadmapModels
-        fields ='__all__'
+        model = RoadmapModels
+        fields = '__all__'
+    
         
 class StepsSerializers(serializers.ModelSerializer):
     class Meta:
