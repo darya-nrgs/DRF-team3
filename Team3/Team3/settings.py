@@ -61,6 +61,8 @@ INSTALLED_APPS = [
     'dj_rest_auth',
     'roadmap',
     'corsheaders',
+    
+    'safedelete',
 
 
 
