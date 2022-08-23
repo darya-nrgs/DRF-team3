@@ -1,14 +1,13 @@
-from .models import HashtagModels, StepsModels,RoadmapModels,LikeModels , CommentModel
-from .serializers import HashtagSerializers,RoadmapSerializers,StepsSerializers ,LikeSerializers , CommentSerializers
+from .models import HashtagModels, StepsModels,RoadmapModels,Like , Comment
+from .serializers import HashtagSerializers,RoadmapSerializers,StepsSerializers ,LikeSer,LikeUpdateSer , CommentSer ,CommentUpdateSer
 from rest_framework.viewsets import ModelViewSet
 from rest_framework.response import Response
-from rest_framework.permissions import IsAuthenticated
+from rest_framework.permissions import IsAuthenticated ,IsAuthenticatedOrReadOnly ,AllowAny
+from .permissions import IsOwnerOrReadOnly ,IsSuperUserOrReadOnly
 from django_filters.rest_framework import DjangoFilterBackend
-from rest_framework import generics 
-from rest_framework.mixins import UpdateModelMixin , DestroyModelMixin
-from rest_framework.filters import SearchFilter
-
-
+from rest_framework.filters import SearchFilter ,OrderingFilter
+from django.shortcuts import get_object_or_404
+from rest_framework.decorators import action
 
 class RoadmapViews(ModelViewSet):
     queryset=RoadmapModels.objects.all()
@@ -16,15 +15,37 @@ class RoadmapViews(ModelViewSet):
     filter_backends = [SearchFilter , DjangoFilterBackend]
     search_fields = ['title','description','category__title','hashtag__title']
 
-
     def perform_create(self, serializer_class):
-        serializer_class.save(author=self.request.user)
+        serializer_class.save(owner=self.request.user)
+
+    def get_permissions(self):
+        if self.action == 'list':
+            permission_classes = [AllowAny]
+        elif self.action == 'create':
+            permission_classes = [IsAuthenticated]
+        else:
+            permission_classes = [IsOwnerOrReadOnly ]
+        return [permission() for permission in permission_classes]
+
+
+
+
+    
     
 
 
 class StepsViews(ModelViewSet):
     queryset=StepsModels.objects.all()
     serializer_class = StepsSerializers
+
+    def get_permissions(self):
+        if self.action == 'list':
+            permission_classes = [AllowAny]
+        elif self.action == 'create':
+            permission_classes = [IsAuthenticated]
+        else:
+            permission_classes = [IsOwnerOrReadOnly ]
+        return [permission() for permission in permission_classes]
 
 
 
@@ -34,72 +55,66 @@ class HashtagViews(ModelViewSet):
 
 
 
-class LikesViews(generics.CreateAPIView, UpdateModelMixin, DestroyModelMixin):
-    queryset =LikeModels.objects.all()
-    serializer_class =LikeSerializers
-    permission_classes=[IsAuthenticated]
+class CommentViewSet(ModelViewSet):
+    queryset = Comment.objects.all()
+    serializer_class = CommentSer 
+    permission_classes = [
+        IsAuthenticated,
+        IsOwnerOrReadOnly,
+    ]
+    filter_backends = [OrderingFilter]
+    ordering = ['-p_date']
 
-    def get_object(self):
-        roadmap = self.request.query_params.get('roadmap')
-        user = self.request.user.id
-        return self.get_queryset().filter(roadmap=roadmap, user=user)
+    def perform_create(self ,serializer):
+        return serializer.save(owner = self.request.user)
 
-    
-    def post(self, request, *args, **kwargs):
-        data = self.get_data(request)
-        serializer = self.get_serializer(data=data)
+    def update(self ,request , pk=None):
+        comment = get_object_or_404(Comment ,id = pk)
+        self.check_object_permissions(request , comment)
+        serializer = CommentUpdateSer(comment ,data = request.data)
         serializer.is_valid(raise_exception=True)
         serializer.save()
-        return Response('Like has been saved')
+        comment = serializer.data
+        return Response(comment)
 
-    # def put(self, request, *args, **kwargs):
-    #     data = self.get_data(request)
-    #     like_instance = LikeModels.objects.get(user=request.user, roadmap_id=int(data['roadmap']))
-    #     serializer = self.get_serializer(instance=like_instance, data=data)
-    #     serializer.is_valid(raise_exception=True)
-    #     serializer.save()
-    #     return Response('Your response')
+    @action(detail=True)
+    def get_comments(self ,request ,pk = None):
+        roadmap = get_object_or_404(RoadmapModels ,pk = pk)
+        comments = Comment.objects.filter(roadmap = roadmap).order_by('-p_date')
+        return Response( CommentSer(comments ,many = True).data )
 
-    # def delete(self, request, *args, **kwargs):
-    #     return self.destroy(request, *args, **kwargs)
+class LikeViewSet(ModelViewSet):
+    queryset = Like.objects.all()
+    serializer_class = LikeSer
+    permission_classes = [
+        IsAuthenticated,
+        IsOwnerOrReadOnly,
+    ]
 
+    def perform_create(self ,serializer):
+        return serializer.save(owner = self.request.user)
 
-    def get_data(self, request):
-        data = request.data.copy()
-        # data['roadmap'] = self.request.query_params.get('roadmap')
-        data['user'] = request.user.id
-        return data
-    
-    def perform_create(self, serializer_class):
-        serializer_class.save(author=self.request.user)
+    def create(self ,request , pk=None):
+        serializer = self.get_serializer(data = request.data)
+        serializer.is_valid(raise_exception=True)
+        serializer.save(owner = self.request.user)
+        roadmap_id = serializer.data["roadmap"]
+        roadmap = RoadmapModels.objects.get(id = roadmap_id)
+        return Response(RoadmapSerializers(roadmap).data)
 
-class CommentViews(ModelViewSet):
-    queryset=CommentModel.objects.all()
-    serializer_class = CommentSerializers
+    def update(self ,request , pk=None):
+        like = get_object_or_404(Like ,id = pk)
+        roadmap = like.roadmap
+        self.check_object_permissions(request , like)
+        serializer = LikeUpdateSer(like ,data = request.data)
+        serializer.is_valid(raise_exception=True)
+        serializer.save()
+        return Response(RoadmapSerializers(roadmap).data)
 
-    def perform_create(self, serializer_class):
-        serializer_class.save(name=self.request.user)
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    # def post(self, request, format=None):
-    #     """Post companies data."""
-    #     serializer = roadmap(data=request.data)
-    #     if serializer.is_valid():
-    #         serializer.save(author=request.user) # pass current user
-    #         return Response(serializer.data, status=status.HTTP_201_CREATED)
-    #     return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
-    # def current_user(request):
-    #     current_user = request.user
+    def destroy(self ,request , pk=None):
+        like = get_object_or_404(Like ,id = pk)
+        roadmap = like.roadmap
+        self.check_object_permissions(request , like)
+        like.delete() 
+        return Response(RoadmapSerializers(roadmap).data)
         

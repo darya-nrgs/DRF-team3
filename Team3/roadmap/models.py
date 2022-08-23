@@ -24,11 +24,13 @@ class RoadmapModels(models.Model):
     # نباید نشون داده بشه is deleted
     is_deleted = models.BooleanField(default=False ,)
     description = models.TextField(max_length=500)
-    author = models.ForeignKey(settings.AUTH_USER_MODEL,null=True,on_delete=models.SET_NULL)
+    owner = models.ForeignKey(settings.AUTH_USER_MODEL,null=True,on_delete=models.SET_NULL)
     thumbnail = models.ImageField(upload_to="images/" , null=True)
     category = models.ForeignKey(category,null=True, blank=True, on_delete=models.SET_NULL , related_name='category')
     hashtag = models.ForeignKey(HashtagModels,null=True, blank=True, on_delete=models.SET_NULL , related_name='hashtag')
-
+    
+    def total_likes(self):
+        return self.likes.count()
     
     
     def __str__(self):
@@ -43,41 +45,25 @@ class StepsModels(models.Model):
     roadmap=models.ForeignKey(RoadmapModels , on_delete=models.CASCADE)  
 
 
-
-class LikeModels(models.Model):
-    class Meta:
-        unique_together = ('user', 'roadmap')
-    like= models.BooleanField(default=False)
-    roadmap=models.ForeignKey(RoadmapModels, on_delete=models.CASCADE , related_name="Likes" , blank=True)
-    user = models.ForeignKey(Users,on_delete=models.CASCADE , blank=True)
-
-    
-    
-    def total_likes(self):
-        return self.likes.count()
-
-    def __str__(self):
-        like_dislike = int(self.state)
-        return ['Dislike', 'Like'][like_dislike]
-
-
-    
-class CommentModel(models.Model):
-    roadmap = models.ForeignKey(RoadmapModels,on_delete=models.CASCADE,related_name='comments')
-    name = models.ForeignKey(Users,on_delete=models.CASCADE , blank=True)
-    email = models.EmailField()
-    body = models.TextField()
-    created_on = models.DateTimeField(auto_now_add=True)
+class Comment(models.Model):
+    owner = models.ForeignKey(Users ,on_delete = models.CASCADE,related_name='comments')
+    roadmap = models.ForeignKey(RoadmapModels ,on_delete = models.CASCADE ,related_name='comments')
+    content = models.TextField()
+    p_date = models.DateTimeField(editable=False ,null = True)
+    u_date = models.DateTimeField(null = True)
     active = models.BooleanField(default=False)
+    email = models.EmailField()
 
-    class Meta:
-        ordering = ['created_on']
-    
-    
-    
+    def save(self, *args, **kwargs):
+        if not self.id:
+            self.p_date = timezone.now()
+        self.u_date = timezone.now()
+        return super(Comment, self).save(*args, **kwargs)
 
 
-
-
+class Like(models.Model):
+    owner = models.ForeignKey(Users ,on_delete = models.CASCADE,related_name='likes',blank=True)
+    roadmap = models.ForeignKey( RoadmapModels ,on_delete = models.CASCADE ,related_name='likes' )
+    like = models.BooleanField()
 
     
