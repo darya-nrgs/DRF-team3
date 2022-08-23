@@ -3,6 +3,9 @@ from django.utils import timezone
 from UserModel.models import Users
 from Team3 import settings
 from Category.models import category
+from safedelete.models import SafeDeleteModel
+from safedelete.models import SOFT_DELETE,UniqueConstraint,SOFT_DELETE_CASCADE
+from django.db.models import Q
 
 # Create your models here.
 
@@ -17,12 +20,12 @@ class HashtagModels(models.Model):
         return self.title
 
 
-class RoadmapModels(models.Model):
+class RoadmapModels(SafeDeleteModel):
+    _safedelete_policy = SOFT_DELETE_CASCADE
     title = models.CharField(max_length=50)
     created_at = models.DateTimeField(default=timezone.now)
     date_modified = models.DateTimeField(auto_now=True)
     # نباید نشون داده بشه is deleted
-    is_deleted = models.BooleanField(default=False ,)
     description = models.TextField(max_length=500)
     owner = models.ForeignKey(settings.AUTH_USER_MODEL,null=True,on_delete=models.SET_NULL)
     thumbnail = models.ImageField(upload_to="images/" , null=True)
