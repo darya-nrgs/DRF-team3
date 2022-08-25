@@ -62,7 +62,7 @@ INSTALLED_APPS = [
     'roadmap',
     'corsheaders',
     
-    'safedelete',
+    # 'safedelete',
 
 
 

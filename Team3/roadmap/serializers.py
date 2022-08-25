@@ -1,3 +1,4 @@
+from typing import Tuple
 from rest_framework import serializers
 from .models import HashtagModels, StepsModels,RoadmapModels , Like ,Comment
 from UserModel.serializers import SignupSerializer
@@ -20,6 +21,14 @@ class StepsSerializers(serializers.ModelSerializer):
     class Meta:
         model = StepsModels
         fields = '__all__'
+        read_only_fields = ['owner']
+    def validate(self ,data):
+        owner_id = self.context['request'].user.id
+        roadmap = data['roadmap']
+
+        step = StepsModels.objects.filter(owner = owner_id ,roadmap = roadmap.id)
+        if step.owner==roadmap.owner:
+            return True
     
 
 class HashtagSerializers(serializers.ModelSerializer):

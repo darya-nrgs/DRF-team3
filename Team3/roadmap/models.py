@@ -25,7 +25,6 @@ class RoadmapModels(SafeDeleteModel):
     title = models.CharField(max_length=50)
     created_at = models.DateTimeField(default=timezone.now)
     date_modified = models.DateTimeField(auto_now=True)
-    # نباید نشون داده بشه is deleted
     description = models.TextField(max_length=500)
     owner = models.ForeignKey(settings.AUTH_USER_MODEL,null=True,on_delete=models.SET_NULL)
     thumbnail = models.ImageField(upload_to="images/" , null=True)
@@ -42,6 +41,7 @@ class RoadmapModels(SafeDeleteModel):
         return "/media/roadmap"+str(self.thumbnail)
 
 class StepsModels(models.Model):
+    owner = models.ForeignKey(Users ,on_delete = models.CASCADE,related_name='steps',blank=True)
     title = models.CharField(max_length=50)
     description = models.TextField(max_length=500)
     p_id = models.ForeignKey('self',on_delete=models.PROTECT,related_name='+',null=True,blank=True)
