@@ -41,7 +41,7 @@ class RoadmapModels(SafeDeleteModel):
         return "/media/roadmap"+str(self.thumbnail)
 
 class StepsModels(models.Model):
-    owner = models.ForeignKey(Users ,on_delete = models.CASCADE,related_name='steps',blank=True)
+    # owner = models.ForeignKey(Users ,on_delete = models.CASCADE,related_name='steps',blank=True)
     title = models.CharField(max_length=50)
     description = models.TextField(max_length=500)
     p_id = models.ForeignKey('self',on_delete=models.PROTECT,related_name='+',null=True,blank=True)

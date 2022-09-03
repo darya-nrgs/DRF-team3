@@ -1,3 +1,4 @@
+from urllib import request
 from .models import HashtagModels, StepsModels,RoadmapModels,Like , Comment
 from .serializers import HashtagSerializers,RoadmapSerializers,StepsSerializers ,LikeSer,LikeUpdateSer , CommentSer ,CommentUpdateSer
 from rest_framework.viewsets import ModelViewSet
@@ -35,7 +36,7 @@ class RoadmapViews(ModelViewSet):
 
 
 class StepsViews(ModelViewSet):
-    queryset=StepsModels.objects.all()
+    queryset=StepsModels.objects.all().order_by('id')
     serializer_class = StepsSerializers
 
     def get_permissions(self):
@@ -47,7 +48,12 @@ class StepsViews(ModelViewSet):
             permission_classes = [IsOwnerOrReadOnly ]
         return [permission() for permission in permission_classes]
 
+    def get_steps(self ,request ,pk = None):
+        roadmap = get_object_or_404(RoadmapModels ,pk = pk)
+        steps = StepsModels.objects.filter(roadmap = roadmap)
+        return Response( StepsSerializers(steps ,many = True).data )
 
+    
 
 class HashtagViews(ModelViewSet):
     queryset = HashtagModels.objects.all()

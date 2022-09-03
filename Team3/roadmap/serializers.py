@@ -1,4 +1,3 @@
-from typing import Tuple
 from rest_framework import serializers
 from .models import HashtagModels, StepsModels,RoadmapModels , Like ,Comment
 from UserModel.serializers import SignupSerializer
@@ -18,17 +17,35 @@ class RoadmapSerializers(serializers.ModelSerializer):
     
         
 class StepsSerializers(serializers.ModelSerializer):
+    # p_id = serializers.ChoiceField(StepsModels.objects.filter(roadmap="_roadmap"))
+
+    # def _roadmap(self, obj):
+    #     request = self.context.get('roadmap', None)
+    #     if request:
+    #         return request
     class Meta:
         model = StepsModels
-        fields = '__all__'
-        read_only_fields = ['owner']
+        exclude = ["p_id"]
+        owner = RoadmapSerializers
+        # read_only_fields = ['owner']
+        
     def validate(self ,data):
         owner_id = self.context['request'].user.id
         roadmap = data['roadmap']
+        # roadmap = data['roadmap']
+        # like = Like.objects.filter(owner = owner_id ,roadmap = roadmap.id)
+        # if like.exists():
+        if owner_id is not roadmap.owner.id :
+            raise serializers.ValidationError("this roadmap doesn't blong to you")
+        return data
 
-        step = StepsModels.objects.filter(owner = owner_id ,roadmap = roadmap.id)
-        if step.owner==roadmap.owner:
-            return True
+       
+    # try:
+    #     StepsModels.objects.filter(owner = user ,roadmap = roadmap )
+    #     return True
+    # except StepsModels.DoesNotExist as e:
+    #     return False
+
     
 
 class HashtagSerializers(serializers.ModelSerializer):
