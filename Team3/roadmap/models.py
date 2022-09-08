@@ -68,5 +68,3 @@ class Like(models.Model):
     owner = models.ForeignKey(Users ,on_delete = models.CASCADE,related_name='likes',blank=True)
     roadmap = models.ForeignKey( RoadmapModels ,on_delete = models.CASCADE ,related_name='likes' )
     like = models.BooleanField()
-
-    

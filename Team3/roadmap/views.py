@@ -30,11 +30,6 @@ class RoadmapViews(ModelViewSet):
 
 
 
-
-    
-    
-
-
 class StepsViews(ModelViewSet):
     queryset=StepsModels.objects.all().order_by('id')
     serializer_class = StepsSerializers
@@ -48,10 +43,13 @@ class StepsViews(ModelViewSet):
             permission_classes = [IsOwnerOrReadOnly ]
         return [permission() for permission in permission_classes]
 
-    def get_steps(self ,request ,pk = None):
-        roadmap = get_object_or_404(RoadmapModels ,pk = pk)
-        steps = StepsModels.objects.filter(roadmap = roadmap)
-        return Response( StepsSerializers(steps ,many = True).data )
+    # def get_queryset(self):
+    #     if self.request.GET.get('action') == "create":
+    #         art = get_object_or_404(Film,pk=self.request.GET.get('pk'))
+    #         setattr(art,'status','p')
+    #         art.save()
+    #     return Film.objects.filter(creator=self.request.user)
+    #     return StepsModels.objects.filter(RoadmapModels.owner ,StepsModels.owner )
 
     
 
@@ -89,6 +87,8 @@ class CommentViewSet(ModelViewSet):
         comments = Comment.objects.filter(roadmap = roadmap).order_by('-p_date')
         return Response( CommentSer(comments ,many = True).data )
 
+
+
 class LikeViewSet(ModelViewSet):
     queryset = Like.objects.all()
     serializer_class = LikeSer
@@ -123,4 +123,3 @@ class LikeViewSet(ModelViewSet):
         self.check_object_permissions(request , like)
         like.delete() 
         return Response(RoadmapSerializers(roadmap).data)
-        
