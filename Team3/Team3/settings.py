@@ -201,7 +201,12 @@ TIME_ZONE="Iran"
 REST_USE_JWT = True
 JWT_AUTH_COOKIE = 'Team3-access'
 JWT_AUTH_REFRESH_COOKIE = 'Team3-refresh'
-SITE_ID =1 
+SITE_ID =1  
 
-EMAIL_BACKEND = 'django.core.mail.backends.console.EmailBackend'
-ACCOUNT_EMAIL_VERIFICATION = 'none'
+# ACCOUNT_EMAIL_VERIFICATION = 'none'
+EMAIL_BACKEND = "django.core.mail.backends.smtp.EmailBackend"
+EMAIL_HOST =  config('EMAIL_HOST')
+EMAIL_PORT =  config('EMAIL_PORT')
+EMAIL_HOST_USER =  config('EMAIL_HOST_USER') 
+EMAIL_HOST_PASSWORD =  config('EMAIL_HOST_PASSWORD')
+EMAIL_USE_TLS = True
