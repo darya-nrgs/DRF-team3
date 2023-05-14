@@ -8,7 +8,6 @@ from safedelete.models import SOFT_DELETE,UniqueConstraint,SOFT_DELETE_CASCADE
 from django.db.models import Q
 
 # Create your models here.
-
 class HashtagModels(models.Model):
     class Meta:
         verbose_name='برچسب'
