@@ -26,12 +26,15 @@ class MyUserManager(BaseUserManager):
 
 
     def create_superuser(self,username, email=None, password=None):
+        # if not email:
+        #     raise ValueError("User must have an email")
         if not password:
             raise ValueError("User must have a password")
         if not username:
             raise ValueError("User must have a full name")
 
         user = self.model(username = username,email=None)
+        # user.username = username
         user.set_password(password)
         user.is_superuser=True
         user.is_admin = True
