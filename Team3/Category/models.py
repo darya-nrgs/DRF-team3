@@ -1,4 +1,7 @@
 from django.db import models
+from safedelete.models import SafeDeleteModel
+from safedelete.models import SOFT_DELETE,UniqueConstraint
+from django.db.models import Q
 
 
 class category(models.Model):
@@ -12,14 +15,6 @@ class category(models.Model):
     
     def __str__(self):
         return self.title
+      
     def get_image(self):
         return "/media/"+str(self.thumbnail)
-
-    
-    
-
-    
-    
-    
-    
-

@@ -61,6 +61,11 @@ INSTALLED_APPS = [
     'dj_rest_auth',
     'roadmap',
     'corsheaders',
+    
+    'safedelete',
+    
+    # 'django.contrib.staticfiles',  # required for serving swagger ui's css/js files
+    'drf_yasg',
 
 
 
@@ -106,7 +111,8 @@ WSGI_APPLICATION = 'Team3.wsgi.application'
 
 
 # Database
-# https://docs.djangoproject.com/en/4.0/ref/settings/#databases
+# https://docs.djangoproject.com/en/4.0/ref/settings/
+# #databases
 
 DATABASES = {
     'default': {
@@ -114,6 +120,16 @@ DATABASES = {
         'NAME': BASE_DIR / 'db.sqlite3',
     }
 }
+# DATABASES = {
+#     'default': {
+#         'ENGINE'  : 'django.db.backends.mysql', # <-- UPDATED line 
+#         'NAME'    : 'Team3',                 # <-- UPDATED line 
+#         'USER'    : 'root',                     # <-- UPDATED line
+#         'PASSWORD': 'Secret_1234',              # <-- UPDATED line
+#         'HOST'    : 'localhost',                # <-- UPDATED line
+#         'PORT'    : '3306',
+#     }
+# }
 
 
 # Password validation
@@ -164,9 +180,9 @@ AUTHENTICATION_BACKENDS = [
 REST_FRAMEWORK = {
     'DEFAULT_AUTHENTICATION_CLASSES': [
         'dj_rest_auth.jwt_auth.JWTCookieAuthentication',
-        
-    ],
-    
+        ],
+    'DEFAULT_PAGINATION_CLASS': 'rest_framework.pagination.PageNumberPagination',
+    'PAGE_SIZE': 2,
     # 'DEFAULT_FILTER_BACKENDS': [
     #     'django_filters.rest_framework.DjangoFilterBackend'],
     #     'DEFAULT_FILTER_BACKENDS':
@@ -179,6 +195,7 @@ REST_AUTH_SERIALIZERS = {
 
 }
 
+# ACCOUNT_EMAIL_REQUIRED=True
 ACCOUNT_EMAIL_REQUIRED=True
 STATIC_URL = '/static/'
 
@@ -186,13 +203,19 @@ MEDIA_URL = '/media/'
 MEDIA_ROOT = BASE_DIR / 'media/'
 
 
+TIME_ZONE="Iran"
+
 
 
 REST_USE_JWT = True
 JWT_AUTH_COOKIE = 'Team3-access'
 JWT_AUTH_REFRESH_COOKIE = 'Team3-refresh'
-SITE_ID =1 
-# EMAIL_BACKEND ='Team3.endof2021@gmail.com'
-# EMAIL_HOST = 'Team3.endof2021@gmail.com'
-EMAIL_BACKEND = 'django.core.mail.backends.console.EmailBackend'
-ACCOUNT_EMAIL_VERIFICATION = 'none'
+SITE_ID =1  
+
+# ACCOUNT_EMAIL_VERIFICATION = 'none'
+EMAIL_BACKEND = "django.core.mail.backends.smtp.EmailBackend"
+EMAIL_HOST =  config('EMAIL_HOST')
+EMAIL_PORT =  config('EMAIL_PORT')
+EMAIL_HOST_USER =  config('EMAIL_HOST_USER') 
+EMAIL_HOST_PASSWORD =  config('EMAIL_HOST_PASSWORD')
+EMAIL_USE_TLS = True

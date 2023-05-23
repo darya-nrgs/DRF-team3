@@ -26,7 +26,7 @@ class SignInSerializer(serializers.Serializer):
                 user = authenticate(**credentials)
                 if user:
                     if not user.is_active:
-                        msg = _('User account is disabled.')
+                        msg = ('User account is disabled.')
                         raise serializers.ValidationError(msg)
                                     
             else:
@@ -50,7 +50,7 @@ class SignInSerializer(serializers.Serializer):
 class SignupSerializer(serializers.ModelSerializer):
     class Meta:
         model = Users
-        fields = ['username','fname','lname','email','is_deleted']
+        fields = ['username','fname','lname','email','is_deleted',"is_staff"]
 
 
 
@@ -59,9 +59,3 @@ class SignupSerializerAdmin(serializers.ModelSerializer):
     class Meta:
         model = Users
         fields = '__all__'
-        
-    
-
-
-
-

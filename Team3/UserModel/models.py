@@ -2,10 +2,16 @@ from django.core.validators import RegexValidator
 from django.contrib.auth.models import AbstractBaseUser , BaseUserManager , PermissionsMixin
 from django.utils import timezone
 from django.db import models
+from safedelete.models import SafeDeleteModel
+from safedelete.models import SOFT_DELETE,UniqueConstraint,SOFT_DELETE_CASCADE
+from django.db.models import Q
+
 
 
 
 class MyUserManager(BaseUserManager):
+    
+
     def create_user(self , username ,email, password=None):
         if not username:
             raise ValueError('نام کاربری را وارد کنید')
@@ -30,9 +36,11 @@ class MyUserManager(BaseUserManager):
         user = self.model(username = username,email=None)
         # user.username = username
         user.set_password(password)
-        user.admin = True
-        user.staff = True
-        user.active = True
+        user.is_superuser=True
+        user.is_admin = True
+        user.is_staff = True
+        user.is_active = True
+        user.is_verified = True
         user.save(using=self._db)
         return user
 
@@ -45,12 +53,13 @@ class MyUserManager(BaseUserManager):
 
 
 
-class Users(AbstractBaseUser , PermissionsMixin): 
+class Users(AbstractBaseUser , PermissionsMixin,SafeDeleteModel): 
+    _safedelete_policy = SOFT_DELETE_CASCADE
     usernamee = RegexValidator(r'^[A-Za-z0-9]+$')
-    username = models.CharField(max_length=50 , unique=True , db_index=True, validators=[usernamee ], error_messages={'invalid_choice': 'INVALID!!11'})
+    username = models.CharField(max_length=50 , db_index=True,unique=True, validators=[usernamee ], error_messages={'invalid_choice': 'INVALID!!11'})
     fname = models.CharField(max_length=50 ) 
     lname= models.CharField(max_length=50 )
-    email = models.EmailField(max_length=50 , unique=True ,null=True)
+    email = models.EmailField(max_length=50 ,null=True,unique=True)
     is_verified = models.BooleanField(default=False)
     is_active = models.BooleanField(default=True)
     is_superuser = models.BooleanField(default= False) 
@@ -59,6 +68,15 @@ class Users(AbstractBaseUser , PermissionsMixin):
     updated_at = models.DateTimeField(auto_now_add=True)
     date_joined = models.DateTimeField(default=timezone.now)
     is_deleted = models.BooleanField( default=False) 
+    
+    # class Meta:
+    #     constraints = [
+    #         UniqueConstraint(
+    #             fields=["username","email"],
+    #             condition=Q(deleted__isnull=True),
+    #             name='unique_active_name'
+    #         ),
+    #     ]
 
 
     objects = MyUserManager()
@@ -79,5 +97,7 @@ class Users(AbstractBaseUser , PermissionsMixin):
 
     def tokens(self):
         pass
-
+    
+    
+    
     
